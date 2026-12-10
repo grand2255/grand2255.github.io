@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+    <title>GRAND HOUSE</title>
+    <meta name="description"
+        content="GRAND HOUSE is a user-friendly, feature-rich PS4 exploit host for 4.50-5.07 & 6.70 - 14.02." />
+    <meta name="author" content="GARND HOUSE">
+    <meta name="keywords"
+        content="PS4, PlayStation 4, webkit exploit, jailbreak, psfree lapse, cssfontface, WebKitty, PSFree Enhanced, cssfontface, lapse, netctrl, slopkit, relapse">
+
+
+    <!-- Facebook / Discord / WhatsApp -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="GRAND HOUSE">
+    <meta property="og:description"
+        content="WebKitty is a user-friendly, feature-rich PS4 exploit host for 4.50-5.07 & 6.70 - 14.02.">
+    <meta property="og:image" content="https://grand2255.github.io/includes/assets/icons/webkitty.svg">
+    <meta property="og:url" content="https://grand2255.github.io">
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="WebKitty">
+    <meta name="twitter:description"
+        content="WebKitty is a user-friendly, feature-rich PS4 exploit host for 4.50-5.07 & 6.70 - 14.02.">
+    <meta name="twitter:image" content="https://grand2255.github.io/includes/assets/icons/webkitty.svg">
+    <link rel="icon" href="./includes/assets/icons/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" id="main-stylesheet" href="">
+    <link rel="stylesheet" id="color-stylesheet" href="">
+    <script>
+        // Prevent "Theme Flash" by applying the href before the body renders
+        var savedTheme = localStorage.getItem('theme') || "index";
+        var savedColor = localStorage.getItem('color') || "default";
+        if (savedTheme) {
+            document.getElementById('main-stylesheet').setAttribute('href', './includes/css/layouts/' + savedTheme + '.css');
+        }
+        if (savedColor) {
+            document.getElementById('color-stylesheet').setAttribute('href', './includes/css/colors/' + savedColor + '.css');
+        }
+        var rtlLangs = ["ar", "fa"];
+        if (rtlLangs.indexOf(localStorage.getItem('language')) !== -1)
+            document.dir = "rtl";
+        else
+            document.dir = "ltr";
+
+        // redirect to http request
+        var goToHttps = localStorage.getItem("dontHTTPS") != "1";
+        var isThisPS4 = navigator.userAgent.indexOf("PlayStation 4") !== -1;
+        var isLocalServer = /^(127\.|192\.168\.|10\.|172\.(1[6-9]|2[0-9]|3[0-1])\.)/.test(window.location.hostname);
+        var isCurrentHTTPS = window.location.protocol === 'https:';
+        if (isThisPS4 && goToHttps && !isLocalServer && isCurrentHTTPS) {
+            if (confirm("You are currently using HTTPS, which prevents loading payloads through a local bin/elf loader servers, switch to http instead? (recommended)")) {
+                window.abortLoading = true;
+                window.location.href = "https://grand2255.github.io";
+            } else {
+                localStorage.setItem("dontHTTPS", "1");
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-gray-900 text-white">
+    <main class="mainContainer">
+        <section id="initial-screen" class="relative flex flex-col items-center justify-center min-h-screen p-6 transition-opacity duration-700
+            opacity-100">
+            <!-- Header Buttons -->
+            <header class="absolute top-6 left-6 flex space-x-3 rtl:space-x-reverse z-10">
+                <div>
+                    <button onclick="settingsPopup()"
+                        class="settings-btn p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white"
+                        title="Settings">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+                            class="bi bi-gear" viewBox="0 0 16 16">
+                            <path
+                                d="M8 4.754a3.246 3.246 0 1 0 0 6.492 3.246 3.246 0 0 0 0-6.492zM5.754 8a2.246 2.246 0 1 1 4.492 0 2.246 2.246 0 0 1-4.492 0z" />
+                            <path
+                                d="M9.796 1.343c-.527-1.79-3.065-1.79-3.592 0l-.094.319a.873.873 0 0 1-1.255.52l-.292-.16c-1.64-.892-3.433.902-2.54 2.541l.159.292a.873.873 0 0 1-.52 1.255l-.319.094c-1.79.527-1.79 3.065 0 3.592l.319.094a.873.873 0 0 1 .52 1.255l-.16.292c-.892 1.64.901 3.434 2.541 2.54l.292-.159a.873.873 0 0 1 1.255.52l.094.319c.527 1.79 3.065 1.79 3.592 0l.094-.319a.873.873 0 0 1 1.255-.52l.292.16c1.64.893 3.434-.902 2.54-2.541l-.159-.292a.873.873 0 0 1 .52-1.255l.319-.094c1.79-.527 1.79-3.065 0-3.592l-.319-.094a.873.873 0 0 1-.52-1.255l.16-.292c.893-1.64-.902-3.433-2.541-2.54l-.292.159a.873.873 0 0 1-1.255-.52l-.094-.319zm-2.633.283c.246-.835 1.428-.835 1.674 0l.094.319a1.873 1.873 0 0 0 2.693 1.115l.291-.16c.764-.415 1.6.42 1.184 1.185l-.159.292a1.873 1.873 0 0 0 1.116 2.692l.318.094c.835.246.835 1.428 0 1.674l-.319.094a1.873 1.873 0 0 0-1.115 2.693l.16.291c.415.764-.42 1.6-1.185 1.184l-.291-.159a1.873 1.873 0 0 0-2.693 1.116l-.094.318c-.246.835-1.428.835-1.674 0l-.094-.319a1.873 1.873 0 0 0-2.692-1.115l-.292.16c-.764.415-1.6-.42-1.184-1.185l.159-.291A1.873 1.873 0 0 0 1.945 8.93l-.319-.094c-.835-.246-.835-1.428 0-1.674l.319-.094A1.873 1.873 0 0 0 3.06 4.377l-.16-.292c-.415-.764.42-1.6 1.185-1.184l.292.159a1.873 1.873 0 0 0 2.692-1.115l.094-.319z" />
+                        </svg>
+                    </button>
+                    <button onclick="aboutPopup()"
+                        class="about-btn p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white"
+                        title="About">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="currentColor"
+                            viewBox="0 0 512 512">
+                            <path
+                                d="M256,56C145.72,56,56,145.72,56,256s89.72,200,200,200,200-89.72,200-200S366.28,56,256,56Zm0,82a26,26,0,1,1-26,26A26,26,0,0,1,256,138Zm64,226H200V332h44V244H212V212h64V332h44Z" />
+                        </svg>
+                    </button>
+                    <button onclick="themePopup()"
+                        class="theme-btn h-10 p-2 inline-flex items-center justify-center rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white"
+                        title="Theme Customization">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
+                            <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
+                            <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
+                            <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
+                            <path
+                                d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.92 0 1.7-.71 1.7-1.63 0-.44-.17-.85-.45-1.16-.27-.3-.43-.71-.43-1.15 0-.92.75-1.66 1.67-1.66h2.24c2.8 0 5.07-2.27 5.07-5.07 0-5.25-4.38-9.33-9.7-9.33z" />
+                        </svg>
+                    </button>
+                </div>
+                <button id="updateCache"
+                    class="p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white">
+                    Update Cache
+                </button>
+            </header>
+
+            <!-- GH Logo Button -->
+            <button id="pslogo">
+                <div id="ps-logo-container"
+                    class="relative group cursor-pointer flex flex-col items-center justify-center px-8 py-6 rounded-2xl bg-white/5 hover:bg-white/10 transition-all duration-300 transform hover:scale-102">
+                    <img id="ps-logo" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAANwAAABPCAYAAACAqKtsAABzEUlEQVR42u29eZycVZU+/tztXaqq1+whK2QjCVlIIOwBZN9EJI0gsksQBcRxRaTT6uiIoyjoSOK4i2J6UEGHUVFJAFnDFiCEkD0hWye9V73L3X5/3FvVHdxnnK8wP9/Pp1JLd1eq3veee855znOeA7x5D2Kt3e/W2tpKrbX09a//oRshBP+HD9La2kr/r32nv/Aa134G4A13kcmbbBERAFiyZAkAWMaYNcb8od9lAP7YgrP+ZxwAaW4GK5XGsUKhQKMoonEckyBQlDHGuBQUcfXPYsRxjCiqPo8Qx/51d1f7Hf8D9zsAkgQAUtTeK3E/2+8Y/F4REMXNg97HvUmaJEjSBJ2dXehKEuzctds++YtfmDMXnUgKgG5vb9/V2tpKP/nJTxpr7f8JK2ttbaXV600IGfylhL+W5HXXVtWeDBjd6//2Hwb3p4xsxowZZNGiRWCM6UEGJgAEc+ce1XDoobMbDj/8cFtXFwYrHnp8LrF6WkNTXTikaYita2xEKQ4RBBHCuIBCITJGZ4X+vsoQo3WU53l9LnUDiC1YmBLAQkIsp4REBJSBEBBCQBgFZwKEURBKQAkDQEApBSMUFhaECICHsCAwxsIaAm0slDJQUkEDMNbAKgOjCYzRkNqguhK0JbAWMLAQYQhYBq01jAGUUVBaI01T9PX0oqenjI69e+z4EQU9pB6F1c89+c1D58x596IZi/jMlpnqqKNOOjQaEm/77c9+tru66N6EXpp98pOfVH7z4O9851UjTzxtYf3qZ59fOHzIkGnjJkyQURQRKSU6OjrJxo2btFHZQ8OGjVr7la/c2btnz6bdAMAYw82//jXHihWmra3N/MPg/sDnWr58OV20aBE451prXX19yFvfumjstFnTDiAaJ8yZNXcIpWZeEIYzxhxwAJqam0lDQwOJoxBhKMAY/6P/gQGgLKAUIDWglYHSGkoqK42FktpKmSPPNbQ20MZAag2lNJSy0MoZgFa6dp8riTzXkEoiTxUyKSGVhpLVv1PQRiGXGtq/lzEACIE2BrnSUNKAEAoL6ozRAIRRMMZBOQWhDDAU/X29+qjDJ4kTj5qpX3r60e987rOtn37++ee3EkL0e99/81WMi69s276l5Sd3f/O+RYsWsfb2dv1m82qEEAOg+J73ve/ImTNmnDJ50uQzDhg9esbYsWNRV1f6vb9LM4V9ezuwfsPG9LXtO57Zu2f3z9ds2PibpV+5bS2AXsYZrvzqv4llixerv9cGRN6Iu9qSJUvAGFPem9VfeeXiQ2bPPmTmsGEjTisUordMnjK5bsKEAxFHovp3+nW2ZIwBrDXQxiJTgJQGuVTIc4VUaiSZIlmWo1JOSZLlJElSUk4zpJUMSZaTSiVBuVwhSZIiyxRypZDnGbI8q90raZBLCSUlZK6hdAaVJ1BSQSmJPJfeQ1kYq2GMgTEGWhsQAlDGwZgAYRyUMTDGwGkAHgQQIgILQoRBhCgOEYYRRFAADwILlaoTj54tZk0dKdete+6DV1960R1RFCNNE1x0xVWXXfXuG7/04G8fKdx6662nZD0bVryZDM4bmyWE2A9/+KbDDzt87jXjx0+49LD586m/uiozxhpjDbEWjBEQEBACMEar6QQBwLJU4vEnH6+s37j53lc2bLj7859uWwGg11rLWlpa8Pc4J/yNcqIXLVrEPvKRj9AFCw6XbW1tADDh4x9fcurs2YecOHz4sNNmzZ5d39RYX43TJQDjFrNh1lpKCIEFCAWoJYwYS2AMgdTO2JQykMp5NWMJiE/kGGdgSkAEQGQooCmUBUJjQSmFCEPkuYKU0nmsPIOUElLlkNK9rpSC8vcy88+VhFYSSjuvprWC0dYZGyxACAhlYEyAUg7CKTgLwHgEygNw4W5BGIFxjjAIAWNhTKbOOeuoYMLIqP/BX/z0Q22tNy0/89xF8/7zp+0br1p8/XlXXnPNF0aMnlLc+u27TRyiPgMwffr0N0U4uXDhQv7pT39atbW1iSVLPnnLeW8794pDZh0yWgGqsy9VaZJTWLBABEQIAcFdSG8BEOs2WKO1tbCWUiLDSJiFxx0bLjzu2AuffX71O6ZNmrL83vv+898JIb9mjGHe1VeLp5ctk/9/Mzhy3XXXBUvvvDNrb2/Xoth0yOfa2s6eM2f2GePGHXD05MkHVY0s11pZpQ2nhDBKqaCUglIKb2zOt/lfNtpCGwtr3U1bQBsLmWvkUiPLZO2WS4UszZGlGdI0QZamyNIMMnchZZ7nyGQGmStvZM6wpM4hlXQho5TOq0lV83DaKEgloZVyns5qWOs2VUooQCgYM2DCgkHAEA2uJThjoNbldsZaRIJDa4mAmvzcs44NxoyMV3/v23e0feMrX3toyvQjbvzPn/6k45LLrjrnuuvff33DkNGlVzfvzFkg4rBYfNPkbfPmzRMrVqxQhJDinV//7m3nn3v6uxuHDsWOznKeJKmI45gHUQTGKASh4Awg1OfXxIIQ59YoZcTbH81yDaWU4Zznc2fPItMPmXXBxAMnn3TYkUfd+YkPve/WZ77+9d6lS1eJxYvny/9fGNzChQv5ihUrQAjJAAy76eYl7zvttFPOm3zQQTNHjhwOjzjpPJccgOCckYCzQYGwA6mMX5wEFMZUjasavjnDk8YZSi4V0lwikwqZVMiVRp5rZDJHJnOkSjmQQxso7QEPpWuvaWNc/mU0tLHu/7Eaympoa2CthIWCgYQxGrAG1voFYV1uRpzFgRAGUAGQEIQzcCbAuACjHEKECESAUlyAMRahoOnbzz4paizmj/ziZz+68htf+Vo+Yfr8a9e98sKpxyw8wX70piVTCnVNjZs3784IeGCttSSXGgDWrFnzhgfHnn32WUkIaf7YzZ++/eKLFr2TB1G+bWcPoYwHxWI9GCUgFGDEglED6sNIwLr14LBIOHzFuiiGEggRUKV0sK87M0LwfMFRhw0ZNe6gjzc2Nc77VOvH2xYvnv/40qVLxeLFi+X/ZYMj1113XfBv//ZvGSEEF154yVWXXX7J5QcfPPWosWPGAIBSSlvAMkII55xhcN2suoDdY8B6DM5Yl8wpY6G8oeXKeq9kkUuDPHehYS4VZK5dfpZn7rnU0NJCaeMM1xgoI6GM8aijdUZsNCzcY2uN91wGFtZ9Hgv/odyNEAJrXa5B/U4MwkApA+McnHMwxsE5A+cBaBiCCY5SqQ6QGo0NUXLs0YfEffs2/fbxR55457+2tckp0+a8bd2aVVtPO+vtwec+f+vsQn2j3bR5hwHhgdJKU8OIoFzgjR9SEkqI5YZPmzx37kcvfOcF7wwLkdzyWhePopAyykGJBScWjFJwAlBCQCgFYEEpcSG6dW4NhMBYwFq3ERttYQwB45xWMhXk/Zlqamq2p55+zmmcxVNXPPDz6xcvXvzz5cuXBy0tLfJ/G0z5exgc9TlXBuDgr93577eecvKJbznwwIkxAK21ttZaRinbrzbtjMy98PqiNbEUxlpoq6E0PIxuILVFrjQyqSFzB3DkUkPlGjJXyKWEVA4QkVJBKuWQRK092KEBY50xWVvNEWCtu8DWWhhtUS15WWMxsN1WjY3WQh4wt0MQ792oNzTGGYSIwHkEHnAILlAq1SHPc4wYWspOO3FB/Oqap1Z8/etfuHTLxj1D5807Nnj66Yfv+ud/ufW6q65+33hKw3z95u2MsoBJLY2Urtyg/eJ5A3s4CsAcPO/ksS89/cQlZ5z11osOmTbJbN9d5mEYkpqBMYBRgBG4FIJSlwP7jdbb2X4bnrEG2moYCyhNoIyGsQaA5X09XdYyLheecPLE5saR3zI6/lBLS8u3r776arFs2VLlTffNb3DVoiwhxJx+5ttv+shHbrxqwWHzJ0ZRCABSKckppYRS9ns1zdd7uNqi9idYGwtljTM4DUht94Pjcx8+Su1CRCm1M7I8R55LD3IoB3J4g9Pe0xntwkgXPvqc0OjfB3oHXSdCXAhEQECtszbrVgUIpWCcg1DuwZEIXEQQIkYgKIp1RWiZ23Fjh8sjD50UPvfkA//xH9+/67quvm469oARw59++uHHvvW9uz7w1red9+G+sq7fvXOnBREklxVIqZHlikglobUxb2TPBsAeccSY+IV1r06tbxp6yKmnnkxTDUKsJZwLUFgw5sArTimYS9JAaRUlgY8eXK5rjV8L1kJDw2jrjc2DZtqXfrQleSUT0hA9+qDJQ0884+yv5EoOXbZs2b8uXDiKr1wJ/b/l6f6fGdzy5ctZS0uLBjDi47f88yevuPSdVx544HjmwkdFKSWCMVrzJK/3YtYBewPXysKdYMCHfhbKEhhlIJWF0i5EdKCH82ZZpp1XkwP5XCalQx3969Xcrwbh+1ytCr4MGPzAvTHWhZy2msRXbxSEWmd01IWU8OEQ4wKMBaA8gAhCiCBAGDLEcQFSKjP1wAPM0YdPCZ5+/DfLPvXxf/ogoazv/LdfH7e33/bol756x+3nnPPWq5KKJR0dPdYQQpIsQ57lyJRGKjVgjeWcv9FBE7unt35YuXvb2GmzDp0x8cAJLJewgnPv0QgoBTglYJSAEgtKbO36V6+BtdaHka4epC2BNgRSa8jMItfGrQdtoZWBzBSUJEhUhSVa6hFjDiweffzpn80yxX/x87Z/cZ5umR6A4d5kBtfa2spbWlpUqTT02C9+6Yvfv/idLePiKLRSZpZxwVktRBggRPwhrqM2BpS68NFUQzpvbMY6ryaVhVTGeTClkebKG5x7LU0VsixHmkukWY48U8hz6cAT7/1cbmZr71+9VV8bbHwulHSADYGBxYChMUJAjFs0oNTXi2itHMA8/C+CAGEUIohCKKX1IVMn0BmThtJnHvvNTZ+6+Z8+b91/Rgkh/LYvfeXeyy696oT+sjZ7O/tgCSWZTJBnym0oKodS/ixy8kY3OBbwQj1M2R44YUzdkPoCoBW4IOAMYJTCnToCRhwqaUFA/dpw16FqaM6zWQsorUEIQxxHiCJASiDJDPLeXlQqKfJMQinr6qZSM2OtGTl+Ej/mxNM+ZRjksmXLvtDaujxoa2vJ32wGR3y+po48+pQrbrrpg7eddcbJ9S5XU1RwQYy1jj0BQEr1OkOzNe9GKQFnDLk0oMSjkcYlxMbA7WZaQ0pndHnuGCAuV3PsjlwO1NNcwdqFkFI5poiD742rp/m6mrHW5wa2ZnRkvwtuB31mZ1CUEVhQGFgwzjwywEAIqxkc5RwBDyBEgCiOEIQCAPS8WZPZhBGxefzhBz54+xc+edv9968LGWPZ2LFjG7/93R/8/O2LWo7u7sn1vq5eqrQlWS6RSwupXAkiVxJKU8CSN06R9Q8XAjgKW4doEnCAHz1+7Oj6kFFk2oAxuBsdBDQRf359qaR6vk3V6Pz1UMoijAS6e/vx9CPPYu2al1AuV9A0ZCgOmjQNI0aOQaYksjwBFIeSgFIptdaYIaPH8kPmHvGJzs7O7W1tLT9atKg1aG9vy98kBtdKrV1CCCH2jLPedu3NN3/8K0cumEe0VgYgjDEGY1wS3NPTj2Vf/wZWPrQSdXX1bifTCjAGxgJJmmL48GG48cYPYMb0KSinCoY6NMrB/i42l0o775Zb5FLDUbNc2JjlGmkmkVZzNl/MltIZma7madrlfC5vc6EiXufZ/hBhuhpGgjJQ60rwlDBYD5AQ6p4TwiGEABcCgRAQgQBnHJRYffihU9jIxqDy4/+46+b27y+9benSpYWzzppWmTbt8OZbPnXzT88594yjOzrKuq8/ZYZQZDJFkkpkuQN/VJUupqyjh7HgjQiWEAC2WOxsViqP9u7uPBG8/h0Txo8PgiCweaII4a6+SkEBYkEJBkVAgz2b9Swe60oyGqirE1j50Crc/PEP44nHfwejBuxl6LADcP6Fl+DtF1wCRgL0ZRXHQMolMplTmUtd3zy6Ycr0ebeXuzr62tvb7p8+fVGwZk17/oY2OE/PoYQQe/0/feiGKy679AuzZ86AlNIwxiklntxrDbQGvnzHHWj9xE0gNIY1yhNJfv946aWXcd/P70OxWEKW5CCUO66i1tDKet6i2S83S3O3INNMuRAydzQsxx5xxiV17sEVd7PW1upq2hooh27tl7cNNjJCCYgloIwCDqQGtYD1hgbCPI0rBGcMjFMwJhDEMULBbBTAHHrIFDY0kut/8qNvfLT9h9+5Z+nS+wrvufZtlblzjx16zQ3X33PcwlOP3batW2mjmDHWhcHS+gXjvq9SynE7jQWhhDDL3ogGZwFwGvc1CFOYIVX6riAOSpMOmmgopZRSBu7zN1JN1QYZm6khkcaHkc7jSWVRiAM8/PDjuPidF2Ln9s1gYQBBeC3s7Ny3E3fe/ll0dXbjnZe9D7kyqGRlyNxCpRJSSyY4leMmTh0u08q/dvXu2bxmTfuaefOuFk8//bdhpPxvGBxdsmQJI4SYK6++9v3XXfOez02aNNFqra0QglkfohljwDnDrj27sXLlStBgCMZNmoa+/i6YXPkTKmG1BqxGnvRj3SsvY82atTjq6AXIuw2YcAaitcvbMukK1LlWyD14kuUKWaYcoySXg7ybcmhlNZzUCu6/8lC/Ic64jAUxFpoQVPH/mjcjBsTXhwgoGBx1jFoGX6UFoRyMClDBIHgIwTk4p+BBAGWpjQKqjz9yBm+M8mfu+v6/v/OHP/zO2s9/97vFxZecUx46dNyoyxdfc9dZ55x7XF9Pv8wyJSyhSNPMgT555hktBko6L2+8VyYwlos3HErpvduIZgsxitPwVAU9vaG5EePGjnVJHSXg1LpSCuh+UKExgDEEFmY/D6cMAeECHV3d+PCHPoKd27cgrm9GWumDNe6/tZaACQpmDX70/X/HxEkzMXPuAmSZgswltPK5n9WiUCzlow+cefDcct+/PNGPi89atbT/6ZYuhr8B9/Jv3aRI77//fkEIMVdc9Z4bbrzhus9OmjQRUkrLKGP7o44e4dMWYCHABKSUMErDGAWZJ5BZgjxP3U3miOIS4kIReQ7kRiNT2udmxrH0pUQmMweS5Ap5Jj1gUg0ffUlAZ8i1e08tNYwCrCaw1tXerLGgFiDWb7HGwihtlTbGaFM7tIFRxhoDYgBqjGUGVlhLqCWMWcYiK4LQhlFk47BggzCwNAgND0uGU2HGDKtXJx9zCJf9O1Z96XOff8cPvv3tV557bmfxQ5dcUr7gXe+acuuXbvvhmWe/9YQslXmaSwFGPbrqvPZAKKxqhXlrNezru8TeWAZHOA9LnPMJLArH5JrigDHj7LBhQwgAcEZAPSF5sEvUVdAK1oNmrgSkDZBLjSAgeHjFw3jqyccQxyVk5V5YY5x3hCMtaakAcBCisPq5x6HyBDLX0NZCWZfL51IhTfoEo5DDR0w4e+rsuR9vI4QunD6d/C3s5W/p4ciLL77IZ86cmZ133qLLbnjfez49Y/o0oqQCY87YqrnPYDTSWmcEBMzhfNbCEMfacCvHeRHUIPUASWYgcwXK3cnWyvgCt4JWylG1coc+SmlqJ1LmClIZ117j63VaDVC1DAyIcD1suZFWGq1AqbGcucqgJgSgjq5FGIglIIwAlsES6sJKAssEIYILh0CKwOVonFvOGKI4JoxRjGiKcMxh08SGl59+6t2XvetiStWrP/vZ04VzzplffsupZ550+aXvvm3B0cfO7NjdLbMsDbQmSHP3GZWzdAcaWVcnNL44bzzlgjFKGKX0DWhwhhbjkcbaozSN5tIwCKZPn2kaG+spLECJ3zAcS8B9H88iqq4fbVzdVWvPj5UaKrN4ZtXTIFCwRsEaDQLiyAjE+GhEAITBWot9Hdsg3KVErnJXj82My4VzSTKpaFTfnI876JDFeVp5amVb238sXLiQr1y50v5PanR/K4MjX/7yl4NZs2ZlN9zwwSMvvvjCT8+afUiotdKUUe7Ixa+H+/2+oxTyPAGs9ewOCaMU4A3AGg1LLKxVINQBLWmuIA1Ala1RsqRyhiVzg6waOvpamytsK2gjXb6nqW8AVY6RAANLCKwhSNLMUEZlVCywSBuRphlkUoFWCsRaMDgvwmBREIAoFsCDEAAD5xyBoAiDCEEgIALHIuFUIAhDFOMAxThCFDPUFSk2vbrqO+++7B2fZoytf+KJJ8X8+fMrV111bcu7r7nyX+fOO3R0Z4/pFUEYxlEh6y1X0J/2Mq0NN6a6AAeVLfzuDwMQQi2jHEFA30h+TrS2tuq77v3NsL0dXVdZy08uNYxorqMCc2bNoYVC7Dy0sbC0SmqwA6GkdYZm4Bt7tUOmlXa5eyaBJM1BCIE2ygFdtawPoJQDRIDzAFoliKIAggeQedmvkRzKo71aGRALpm1m6occUDdi3LTPjO3d9exDDz204X/a6vS3MDi6dOlSdu2112ZHLlw444xzTv/3+fMPPUBrLQmoGOzZrCWw1gCEQhvXsu2gewlAQxsJF99JGKPgkioD4nMpIbhDLbMMWSZBiHLGpRS0P1l5lc0vcwei+PxMeXDFEZrhcjYjYYkB4wyyklsplWyor+eCmLBzbwe69u3Z2F/ufbFj92vbo0JpTRzHCQXXxmhQAURCgPJ6hDCgTCDgCtbkBdknizQQRgGUcWZ5EBojAh6aelmqH9Xd1NhgdmzfqK68+B3tlDJ55ZVXivnz5/OPt37mhtPOOOuzsw49hG/e2g3wsJ4A6O2roL9cdqUFA2jj8jbtOZ7GAtYYd/OwDWUU1joP93fmUlJgIbV2hSKEkLqRMz7Q2Dz6skKxAVFdM+EEmHnwFAjOoKSFhQeejF8vfv24MpBbL7kyMEZDG+1bsAzSXGLM+AkeG+ADxGYAlnAQHoJAoFjXgKTShekz5iLNJHr7emGJJ0fkEkYraE0d6mmUqORZ3jxq/OSxXQffuu2lrZcuX7687KLU/16N839qcNTaVgjxXjlp+pxD3n351XedcNxx0wHkAAJt3dY0gDc4KB/WgRWCA11d3ejetw9BQGFN7kASbZ2xGQVjDBh1dTgHfRv096cuhzEGudQwvmCdK2e8MpceufIhgjI1NogxLk8z1hGQLWUo95dNfbGoxoweE2zbvC7fvGn9D3o7+362bv2ajWueX7kVQA/2b3L928B11pL58xeLZcuWyblHzh0tjTx687bt9929/Kf1hUJJxYWgL0kSWq6kLKkkWbHYOOukk0+ZVioVYbQh1uc1sNZjowTGWkIJgRAhwIT4O3IpaTWEZOwRRQhprBs584qJk2e/r37IKC1ESLJcs9HD6jBlkgNMjAdKjHHFV2N9ixWcF8szDVMjLgNSKySJhNIWlaQPc+YcjnETp2PrpjUIwwhS5p5nyREEdWgaMgydu1/DqDETsPAtZ2LLa/ugtO9ZlNqXoarkAbeBGa2EscgOmjT3PKrUE4SQLwL27+LhiLXWLl58dqyUmnRxy0X/+o6W8w4RnKdKqZAyDkH+OC5sLAdjwOhRo9DUPAwb1m9Aqb7e5SPKkYa1NoDVsMSFf8ccezzGjh2LSuaMRWsLQqTPAQmyNHetvlwgSVJviAZa2RrCZbSj/cAyEM5Q7unWo0cOs40FHmx6ZdXPdu/ceut3v377MwAqtRCYELz7qqtq7eVPV0u3A0Xc/b7fqAunWAA4ftBrxx9/vF2xAmTduqcJ5gF4+mksWbJEV+Hm+imzdq999eX33vqp1jKAIlxrUu4XLQeQNww/+FNz5sw5uKH+IFvd9c0gMAHWOi9HLRhjCIK/b64GAOccdVTdfY8+Orf5gNnnHPWWs68p1A0vdvf0a8Y444HCYYfOxKjhTZ6EbEGq+Zpn+ltLIKW73o1DCkgSoGNPB3KlEYYhoqiAzp4y+vp60dQ8DP/0oY+h7ZYPoXPvLjDqqIJBXERj0yh0d3cCjOGmm9ugrUBndx+kkuCcIWABKkkOo3K3wXOKJDGw0pBclXlxyAg5atyUj0+detS9r6zFukUt/73Qkv83T6YlBHbkyKkTd+9eN/viy6+5bPE1V5wchkGupAoJJYQS4JnnX8RX7vgaunt7USoUobQCsY6b2N/XixEjRuFjN30U/7bsa7j8imvx0svPo75YgNI5cp/sEu1Ix+ddcAU+fPOn8cq6tfjm0q+is7MbPIygZeboXdoiS1JYa3HKGedh8ozDkcoMxipYQ+Hq6C4JJ54m1NffraZPnUh1pdOsfurRxV+9/TP/AaCTEILjbrmFD1+zxgJAe3u7XbZs2e/pYDz9x87QMpegtv3x/eb3jpXf+U4KYIfHOXoGA41aa0Yp1SNGjynyKIbBAEhSCyW1hjWOcA0GUA6wgP3doP+h46aN6k/Vifc98+qxB8w49S2nnN4yrtTYFOzdu1fHBcqssWgo5Dj6sMmI4xCZNDV6VrW2ZoyFzC2ECECoxo9+2I4fL78H27ZvgYZGQ30j5sw5HGe8rQX1TcPR1dWDWYceiVs+eTv+Y/l38dzTT6A/qWDo8NEYMWoU5h02H2efcw5KpQa8uHYDtM4Qc2DDKy/jpRdXoatzJ4yW4DzC8JHjMXHqHAhRArWSdXbuNSNGTa4fe0jHna8Qcmq7Kxb/1eJM/x2DswBQP2TaoXv6+q6ce9hb5n/wxvfPHza00cg8FyAgjAq8sOZlXHn55Xju2WdBg0ZX8Te5j8xqOlV4+dUNuPvu7+Mn9/wQV1x9HR75zX+hWIwQhRxplkEajSve/QF8+ONLsG7dGnz0g+/DmtWr/uQH3Lx5Mz5yy20oNTVBytzlO1BQVgPWFVTTpE/NP2Qa6+/aKVc88PNLl//wm3dTQvCJWwxta1uClW1t6n9Y3P1vEQZe/9qaNWtIy5IlzFprhjY1Dg/jArR2W7+x1RzOFei1r08ZbS2lFNaQ8PWG8L8J9y9cuJA+/PDDamjdQQd2dPZfV2wYdsl5F7+z6eTT3k66+3Js37XLhsUmxrlEd9d2zJo5EbMOHu9aaDwyog2BAYHxrVWMheju68en2m7Gj77/DVQq5f3+40cffhC//s2v8P4Pt2HsuEnYvbcP4ydNx7Xv/yh27dqBPJNoaKhHoViPOK5Dx75OvPzqVmipMXJoA9Y8/xh++qN/R5r27Pe+2za9jC2bXsXhx56O+qZh6KtI0d3TK6dMO+z48sld1zz2wN23L1q+nLU7Qv7/msFRAKbQMHpORsXnDxh34PFLbvkonX3IVORZZoVgJM0UhCD49a9/i+dWr8WQUQciCAvI8hTGKFitoFQOay0o1XjsoV/hskuvwre/+20s/bfbcdVVi/HYyp/5yyhww0dbcf0NN2Hr5i1o+8QHsWb1KgTCeUEfnA667A5K3r1jPbZtW4fpzcc4RBLa9Ua5ehrKabc67NCZPOvcveeX9/7HFT/5yV3/uXz5cvbSSy/ZtjZiqvlVe3v7/xqs3l77Z+DBmjUz3NNFwPJFi6xXrarqcdpiqRgJxiGVIdUmWQOX5ygvxye1BKc5BOXgFtWgki1c2EqGD5/xpw1u0X53f9GxaOBz2pUrVxoAB+3Jej4w54jjL7v88qsKxy48Adt39Zpk82ukeegQIlg/unbtwPQDR+L8c45FqRijnHqig4avKwJSKVhCoZTEv37uM/jWstvBghhBWPSphkONjdV4+YWnsOSmD6D1k19EXdMI7K10gRCgsXkMCAjSXKKjsw+9vbuR5TnSNENTMcDWjS/iru98DVlaAaXM82JdGEupQcfOdXjiEYL5x56OuNCIzn07eKl+sh1/0Jx/fuahx+5rb2nZDLRS4C+X3uN/rbEFwdApLB56SxQWTrz23ZfgnLNOgsxziIATV4fyCW0mwcICaFAAKAehwp1UQgAmYJSENQTFhiF48IH7cMH5LfjKV5fizju/hrvuPhrbN23CkUcdg5PPOAtr167BZ5Z8HE8/8QgEZ5A6cy08HvqtgjKEaMBa8CBCc3O9Ky/UuI8c1uZIs151yPQDeX/nju3/9ePll/7kJ3f91nczaGdnlhBCqsKh/4+ZGu21O7KfNzoeQBvq6ktFSglUrqzRhlSRSm1dAVx5kSIhjKUhAEFSHxL/Za0m7fvd/TVH3HTggUFDcejxB02d8eHjjjvxiJNPOZ0yHtntO3aT3n5Fi4EAYotGbnDMzINx7ILpGNJcRDlRNba/8vxV5b1bHMd49NFH8L1vf8P1xHFAprnvqDeOHk4Azhl2bluLxx55EOe98wr07O6D0dYTJ3Jkee6QaqNgiQWIRn0dxTe+9j1kSQWMOo1QQtznIITCWsd62btjA3a+thEHTZkNxizZuWubnjFzbumYM876wm9+8tW3t7aCtrXhL67N8b8iZLAASnzIiMUsbnjbeWeejBuvvdwxBjkb4L3V8g7laDWWeFhXw2p/bzSIBz2sNSg1DMHjv3sAH/vYB/D5L30V73nPjaikGQiA17Zvxyc+diOeeXwFOGVQuloUB6z/WINFhi0ALgI01DcOIFDaQGa51VbqBfNm8UrvztXfu/t7lz5wb/tzra2tvK2tTQOwy5cvZ4QQ3dzcXH/k4UceM2rMAScEUSTzNKtSTmDM/k7PGFW759ydzmq92VVDTI2gYPy+ZYxyepjK5S2VJIUyGgEViAqhLdUXqYHu27RxZ/sjv/npOqCDAsCIoc2lQqGAck+f444a1zhrlENqYRzooK2hhESgKL31kHknjm0aOrwp4AFEwH27iwFlFJQacHCQAAg4QH3XBmcc1Jpa2A9D9vteuXI/a6irx6hxY0JtyBENzUNnTpoyte7ASVMRF4vo6+1HudxPhtdTNEUCfDhHY30zhg0roblUgNVApSw9a4Q4yF8BUht3XixFLjUe/M0D6OvtQBAGyJPErTHrm6GI56uSEEAZmzevBSMSJpPQytYYOUpJtx6tRppW0NzUiO3b12H3ru0O2TW+YmerS913eAQCSCtA1oeAE1QIQV7uZ7t37bJzD1t47vb1Ly9qa2trX7iwla9c+ZelIH+NwZl4+IQTOY8uOmT6NHz4hqtsFFGijfXtMh5d8ql+Ll1tzVoFq4iXJnDQKzEK1hhQa2GVBhUcAMW2bVuwa3cHsoxiZ+c+1Bfr8NQTq/DM4yshBINWzt2DvF7KYPDH1GBUQIgY0riuVSUza1Wmp08dx5Pe3U9/91vLrn7g5z95btGi1qCtrS0HQJYuXSpaWlrkCSecMu8d77jg68ccc/TckQeMBWUMRhkA2uHclILW6snW9cB5g6e/V2cm+yV0xhInQFtlqOduV68kuatFEg3COIYNH47Vzz+Hb3/jzm4A62bMcCugubmBFAsxuvZ2IVfSF2kds8YZngHASFLJeBg14KRTz78gLsQXhMUSCnEEIQQotQgCjjASiIRAEAaIBEUUBnDSc9TxPRkFZ8T1pLFqbY+BUeqkJ2ARhAFKBTGY72STTFutczp8RAGMlmCJC9OY/y2lgEqiPTjiN11tfS+jhLbWwf8WqJRTbNm8qVpDqZ1nUhUwoQKgIXy5Eb19nZBGIcszWE1c7TV3pSSpLJTSyDKNNJXYtGmzi3yIa2WyTs4UhFIQxgBKwYMIKi1DMAfcJOVOcEqxbctGO3r0QnrY8Sd94pUXfnv/RRftzFeudBHg38Lg3BuVSkMD1nBhXaFu5LWXLcLkg0YRqRQYZdDataNobf0uAaSVBEblsEZBGVKj21ijYLTypGSAMYs8rThw/bBjMGzoKBjidk9qCZoaGzF0xFjs3b3VqQ8b7b/VH/Li7sQzJqCVQSJTJFliBSVq3mFTRda354GPv//6y9ZtX7ejtbVmbFWNFbl48fsOb7mw5d6FC48duWt3WfdXlOYBheACAQ9ri48z+IbIv5xcV6URGxgoAygZI9eA0kBdA6CkQpqn6KtI25cSvWXb7mhXR28CANv8ewSCwhiDPM+dUrRR0NJR06SSsMqdf22d0GwQxcYSpnrLfejq6wWs754WDIHgiIIAQnAEQYCQh84QA4EoDBCFAlEsEAUBgoBAMA7OLUQgIDgHpY680NOfwRrDAFDBBBGCktATFJR2XYEgFrmnYhlLoUGgrFc+UxZaE0jljE8a19NnjSMuB3HkjYy660v8BmcBBgbNBHjAoHOCUrEBhIZIsxScMNdmZbxsoTa1VqxKuYLOzl4YrX39stb+AYCCiwBgESIWIMU+BGEEJRWyNAGJQjBK6Jatm+zBMw6feegx53xi8eJlH7366qVi2bLFfxODIwBIY8P405XCyWeeeiLOPXOhNcYSEO5lDlwTaK6N1xcB9nZ2Ov19wmDhEfVakdYJ/zDKkMs+KK1w/juvwuJrb0RHRwd+98hv0d/Tg5Gjx+LQwxdg8Q0fwZ23/TP2deyA4AzQjorlKJm25mtcm4y7KAYG/eV+a4xRB8+YIDo7tj/wr7d+7Iq1W9fuam9vD1paWvJFixax5cuXW0KI+sCHP3FyyzvO/86sWbNGvLqlM9faiDgKmfUJOgwBYxRMA5q6OF8wp6/h2rUGdYDbKpWN1Hq3lKkSbo2rNRogU04+XXridZ4bVDJjUlnhWW6otfvHr2EQQMkclTQFAXG5mxnQX6mqilniCuG5lNRKG2gCcCpcV7olIAaAIdDSgMJCUQPGJBgIDCgMVdCEOPqcIbA5BwILQwCT59CagjEGwSgYJ+Ccg3vdEecpXIe2OwfMfXdiYaj7vEoBOvcd+lp75o8vbnuBXa2BMI4xedqMgY2UUCcEVFVBEzGKxQYUY47dvXsxe+5h6O2rIE8VbADkee4lNaqS8woyy9GvJUqloSA0AEzm3l67ojssAWMFlBqawVQGEIEZs+agL9HIswRMuI7zPTu324kTJpGFJ573zo0vrv7ahRde/dqyrl//2Y6CP2dwDIAZO3bqqM7Enjth4pgh177nIoRRQJQ0zgl7I1KW1CTJlAW6eyswMgGhrmfFGg2jcweWaAVOObK0DMIpLr/m/bj+xo9h395OfPVLn8XP710OaySamofjne++Aaef1YKAlfDNOz+LLZvWgjMGXd3m/GW11p0IrTXiYhGKwMYhV1Onjhc7Nr/4q+uuvvgqa+1r119/fXDHHXdkCxcu5MuXLzeEEFx+5eIb33nRBf88cdKM+JV1u1ShFAWFKASlBEJQ5xWIdfoajDkR0lqPVnUWQFVRzNa6DKwdELgx1nqjAKxXGXMUJgJrKbSh0FoBRoIzawFa47aMHWRwFECu3M6stPbSfhpWD2hxWmC/ViIO5qTlCAHlXl+FGIBREE4gOEMgXIgZRSFCwRBwjpALBJxDMArOKUTgw0zm1LQYI2CMuXNT48s6gonxCpzGd2NraRwrXzu5QhcOe+Kx0jXNEek1QLNcIsss5sw5AlNnzsMrLz6FOBCwVkBbCm0pSk3DUVfXiF3bN+PQ+Qtx4kmn4/m1G2EsRaUsoSkFZRyCW2jlJBGzPIdONBqbD8ABE6Zj6/pnQIjLWy0AKgoYMmwMwkhgw5pncNRxJ+Dg6bNx/y8fAaEERmlkOoHNFH3hxdX2+OOPH3XMaW/94AknkOtal78YtP0Zg/tzEZEFYHMaTU2T/iGXXny+PWTaQcik0xHR2ikhZdr6/jOgkuRIM43TzzkHo8ZMQFdnByppGZVKPyrlPqTlXmRpP8qVLkSlCNfeeDM+8KEl2L1jN27954/jZz+5C4xaCCHQ1bkHX7/jVtzzvW/i0LmH4oM3fQbT5xwBpTWsITCGwhAOEA7GKLRSaGgcirecci6kMnLm9Amic9e6X374hndfwTjftmTJEnHHHXdkXuUXhJD4/Tf+0yevv/EDX5w0ZUbw2o49qlgq8oBzEHiPRgkY8YuMEzDmVJPJII22Gr3Ki2S65lovaOOHgDgUEVC+UTb3AkdSOjkImed++IfyTbC/f90ohfeS2iuP5ZBSu/zY6AHx26rSs/F9Y6hqsNhBUbg3QC/Uw4jvsiZOSyTgDIwyZ1TchdKMuCZbRr2xEQoG1w9YFUkiVd6x8eJOPn/SyhWxs1z7timDNHdNwWkmkaQSaZIiTfOaInZPbx8aGoZg8Xv+CVMOnoMkl0ilhFQZLAlBGEMl6cPhRxyJm275Z+zrTpF5lWwKC51U0LVnN/bt2YlKXzc4c2CR0gYpNGYffhwmTpkDykJI7eQ2aNQEEgTYt68Dhx15PBZdcBkee+J57NjdAUqp6yrwLWQ7d2y1HZ1d7Ki3nHVO8/gZBy9ZNEMvXLiQ/3c9HAVgTlp0dcNv7/nuqONOOqPpokVnQCnYLDdVcQlI61ogqsantMbezgpOOfVMCFHEqiefQhiGsFbBaFkLwSrlCkaOnYAT33IGXli9Gku/8jmseODnNaRPKQvBBXSlBz/83r9BweCkM96Kiy+/AS8+exRKcQAwAmWdmhOzjifJwhImHDQ1HzmsPnhp9eO/+NiNi6+kjO14+3nnuZxt4UK+asUKSwih77nuw59a/N7rbxwyfKTauHknCsUiDwIBzgFKAMEpOHXCo5RRZ4Cet1jVWcHgtn9UKWRVKT33uNZG4iX3VFUKwovU5rkjWksvE2HTzIEojP3eJZFSIkszcMqcERsDo1SNzGwH9ZwSH3ZXpSwG1MTc4AvmB4g4rUen/8iroAlnrlGWM+fVOQVlzttzOiDsQ2uKvE771sIz/rULb6UlUNJ1guS6Kk/outSlkk4/s7aBKL+YrYPxtUZvv8TEyTNx/T99Eg+t+C9s3bIOWaIwdOQ4DB81CqPHjsXc2XOxry/F1u0d4DxAEFm88sJTeOaJR9DduQ/aKgRRiBGjJ2LilNkQooRKkoGLEuYecSrGH3Qwkv59gBUoNo1EXUMRo0Y0Y8qk6XjiqdV4dvVaRMUS0tQZMhggAsAqS1988WV95tmnjTn+LWd/gBDy7lWrrJg/n/xRksGftEZCCF598pG4vrFx9vXXXX3QqFHDSU+PMgaaGGJdAuxVrqo1IGNc23+S9eLwBUdg9uz5yH1jKSjAGYXVQColNBjWvfIyvvblz+DJx37jBHcMgTIKgNuJBKNIkx786PtfgwZw7PFn4LiT3wZKXUiV507IVTCKvr5eUyjFatTwuuDFZx+767OtH/0QpWznVVdeKZYtW5bPmzdPrFqxwhBCgkUXLf7M+e945/WlphFy2/Y9tFQqsIALcEogqJdnIwSMEdcUSapiNh4iJ2RAH5M4dNbW9DWsn20Abwjw0unGh1EGucxdr550gIc0ztPlWQ4NCWssxB9IppU2yDMJTTW0dWCAkmo/zZXBQkzGWFC6/8+41wxhjPpRWN64mNNbEYKBCx9GerSSUwrBvLenBJwSH6Y6BWS3HqqtM15iXmvklkD5kV/SOFEnJ8zr5QqN9Qx945trB8aDaU8+z/v6UGwYgnPOfxdUnsEaOMRUCIBwbN3xGvbs3QtOOYaU6rH51afxs3u+hd7uzv3O3/ZN67Bl4wbMOewElBqHolwuQxuLUvN4jD/oEDTUlVzzKzFIkwT3/uevsWPHHkTFGFpLwGhQcFCTQ1KNkBWwe/s27NjZRRccf8bpKx/5xWEbN7Y/M+/qq/kfGxLC/wRQAmMMJYSI62782KGnnHBssbec20qmKSMOBjEArFRul/UFS+XDpyxLkckeGEt8k6iu8f+0IsiVQqEYYsMra/H0E4+Cc+qYBca4xkFoWBDk2oJRhqzSi+2bNoAsNHht9z63yJW7gABFR9c+U1cM9MRxI4KXnn18+WdbP3otpbT37rt/yFpaWuS8efPEqlWrNCFEtFxy/ecvu+Kq946dMEnt3r2PlgolFnAKwS0Ed/J2nPvQiVIXSvk85XU7EoypKi6jBhhV75W23uv7Xj9lkCtTUwxLfUOsCyOtDxElNHUMeLyuf5QQwHgvqImGsgrWiyjhdQZXrZlVvVr19apepjM4jpBTCE4RcOryVUYhvFcTnDrjYy60FNUyAa2GjsRX6ImXxHAbjdMFdZ0cyrieRa2cGlquNLJc13RDq3MbtM/j3KbkvL1rsnWhXiVJHLBBOCwMpKygkqSoJBVYa8F5hJBqdO9Zjx9+52vo7e6ECAJo5QrkxOFE2LvzVaz6ncHcI08FEQGUzLC3XMG+PftAiYGyGlmaotxfgSUMYRRBK1c4d0gpA4iElQYSBlb2sdXPP6PPPPvMUWec9vaLW1panlplLZ2/bNkf9HJ/zODsvKuv5gDU+Bmzjm45/62HhXEBHbt7LWWCKA/haqNcIqwUjNfUyH3Lv/aLTaqqvruu9aTlykDlCpRrJEkf4Ok01loP+9r9cBvrpfSKceyK51ZDUAYQi0IcorevR48/YIg9YHgdW/P8Y22fbfvIbZTS3rfffTdraWnRCxcu5A899JAkhDRcdMmNX73gXZdcdNCUyarS30+LhYgKQcEYfN3JeTTOCDgBCLX7ebaaPIQlLoQyzqNV+7aqnr4aQla7FbQPp3Kla8Kzae6VxrwMhPKKYcxk0EqBvT6ktHCDH2UORqnv6fNGBvt7Bja44bv6OqXOGDljEMRJD3LhvIUQAoFgPqx0oSXjDMILsRLv5Vl1VA0GACHj6WVOE9R971xZSO3kLpRUyHyPYtXQtLZQqip9oXw4PjCssqqiJo1yG02uIWWKPFeequflBy2B0gpRRPH9u36A7q5OCCGgpBN/MrVZFC5E7t63Ef39HWgePg4qd8NBpFKo5A7NNEYjDGNYCpcv+jDdWEAT7RShCQNIDsEtNm54xb626wg2d8HxZ987ZvJd84CnFi5sZX+oGP5HDK6Vrlq6xBBC2JfuWLpo3vxDGzq6UpXnlhOaQ2oKqx3q6IAAjVy5+WfKGP+hHZPd1Yt8rUhK5Nrt7lK6L5HqDJZoEOMXzWBBDkt8vuSQwCAMoKpULQJQwtBd7lXjx42ko5oL5LXNGy/5bNtHfkgpNZ/4xCdoW0uLbm1tpW1tbWrciBETb/ncHctmHbbwJMZ5lpf7KKcEDEYzaDCwmlCrG7hRxdwoXq9UYDCga18bSQx4zUlXnzNSQmUZlVoTXZNWHzC6XCqkmfQ5nJ95oDWUzMGUK8QK8fuBh9IGMpewnEMbBWNJrR+upmxlTM3oBhucG+/lBqNQRsA5A2McARcIuIAQbrCIEHwgj6t6dx+CUt9pAVSVrx1TxPgBKtXO+yy3yDPpwmWlIZWbVqT8EBWplB/HLL1h+UEpfpqs0X7ikdEwXl3NGMe5JJTADU6QsMqVXIKQYPv2TXh59WowxqGVY7O5vdFPKgIFJxxABZz0o6m+iP7eipPIJxKEEnBGYYgbNaaVgdUGMMwNByEWYBraUhBFQKyC4SHyVPLVzz2nzj3rxIkXXHTFeYSQJ1etsmT+/Lbf83L8D7PWwSml+WlntZx9wglHn6gh0LGvizLCkUNBG4AotxtVu6ql92pVTp8yLiQw2ocKSrkdUOZeaFUDIMiSHEZ7CWuLQQyOAUaZJQ4Z5CJyFzHNQOIIfT2deuK4kbSpSOwrrzx72S0ffv9d1lra0tLC2tradGurpW1txCxadPGJbz3vwnuOWnhS46Zte0Ehw2FD61EqxSgEFHFEEQaA+Auq2BKAMlUUDsgkkKcWuXabTpbkyCoVWGtQ19AMSoAsSwa0VXLlwINcIkv92Ky8Oi3VIZRMO/k/+roszvrRxEoZEGtgYKusKyd6BApjAcIs2GDWCyUg3IvzUHjDoaCMgXMGyhgoc/kqZaw2F4ERDKCycPISBNRPChqkdGxsDXWtGl2a5Uiy3E2HlVXNUA0tjRtqqbT/LqqGZhrrNmijnLRGrjWUgQstfUOo9DMelLYwOnMDN5UFpxzbNm10Rlat19WK2X4zhIAQIaSsQMsEzY31WL/xNYC5/8OJDGi3kRm3cbkuekcoICCAJiDUwjIDCwFjCaJQYMuGDejuPwqHLDjmXIiGuw87jD7nJdPlnzM4umTJEtPW1oaWC9529kGTpze+tqtTpokUlGnkRjlwwOds2sPYeXXijB+aIGtTaLyqlDa16TTuAjiUqr+/XJvbYQdRtSz8Lg0GQIIQgiAIPPJloJKKmjZ5PC+GSj71yMorvnL7Z7//4IMPcs9c1wDQ1kYctTIUs1evfmb9j++7f7cBjQsRt0OGNJKhQ5tRXyogjjni0DEqoD2TxQAGDFoppJ5CpaRGkknkmXQULaWR5jmSskIlTZCpCrp6+0naV1G9Xd32+JPOnHnJuy4aLSWMzEAzbbwQrUaeS6Rp7jQ089xPTXXejnKX/wU1FzdmEL3JgxODxmM5+Q/ris7UCRpZy2EttZYyWEvdLm2I61U2zpNz6mbSBVwgDAJEQYQ4ihGGDEHAfD3ONVhXx2xVlS6rDFFrACLh6mPaTayxVrqyhmUuypEaeVVrRmlY4/LYqtK105dx+b8yqStvaFfXdSG58kV+b6Cek6uVgjQGuXKbpcvnAeK9oK0qr8EPb+QCIi4AlU40Ng4BY9SF5yCwysBq4ifuVBXQ/LmulTWta1wmXlPVAtRoCAJklZStXfuqPOmkOVOv+dBHjr/zMzc9N+/qq4Fly/50SHn10qWMECKPPu7Ek6fPmP7WLLfo2NNDKQuQSO9qqzG2H5qhvIiPyym8mI9UPpcz/gQZb5xed0RJaB0gTVMA2l1VP+6JgDhWd40t6TydYARpntnu3m5zxJzpnNqk7+f33ndN+w++8YMHH3yQn3DCCa+femIBqB98/1u3Abjt/3Ej5ujJ02f8KM2z0ZYYVc6TQCqNNM28rqRTgs6l9OpiTvZO5hLgrt5G2es8nK3W1hygVJX3Hkx0YyAAFeCMoRDGRAgGIgR4ELmwkVPEUQQRCrBIwHCGimaQKUFZSfCym3lHYMAYgTXaqlpNz/FfjbGegW9APDk9yyTJpPHd2hZ5plxBWXBXVCa+VukL5MrA5Xkyh9YuQbLaQBkNBVe3c4pqxmuXuDWkajVG7VBg7Zpvk0Sj1DQU4AUYVQHx7TbUabGBhXUoNQ1FLDh69u3ErNkLsH1Xt6thUs/QMaRWO7V6QD/VJRiO9lWVXDcgYF5VzIJAhAFZu/ZVe+LJR2DGnNlnArjr2iOO6Hi96BD/PUGgq6+2yxYvFhdfcsn5B0+bPnzDll15kquAUoJcSf+lq8I8joTrkn13MpQPi6Q03jW7fM4JlVbnX2svyCpBiAAhIbRK9+/etJ6pDg0LIC4UERfr7c5tm8z8WdNZfQHrv/+t7193/8/af+GNzfyJFgmyfPly+vrmr0WL/nuW1P7HH6Crq4te8573SMuGNTc1Dh0NylAul2mSpZBSIU1zpKkzsMxD41nm0Enjd36iXWjz+rqA8cVrO4hlg9oW5XNNSiA4LCU5eW37pv44oGUaxMRoBuYBEUYdhckQbY3W1kUqgDKKKKWsuzaaaZ2LSpI05nnuxnNZ5ZDWPEeaZdBSg1InYFQVpOWMWsYEKLGEUQJRKKKuVI/6+noUiiXU1TWieegwNDQ0gHMBSwIonUHrDEZ5aXljAeNyudxWu0wMpJKeFqe9wjQ8V1IiUxqlxmGYMesIvPTMg4BxwxodsFLAkCFj0TBkCDa++gKOOGYhRowai18//HOXqWsDCw1lXQTgpHhMLW+2xJ1fP5XFE7D8c+Jae6I4RG93mb+yYZuePGbCiRe+9/rjfvjV2++ZPv1aMnh97GdwDz74IKWUqmOOP37B3LmzT8+ltTt2dlLGA6gs9fQbVYNypXKqtUo5eFsr5UPJAeEeJ1JqfI6iaztUniv0a41Sw1DMXXActm58EZzxAZOrghFGg3KOeUe8xQ49YJweM2oYHzWi/skfLrvzvff/rH3VokWtwQknnPDnJlfalr+yM/e/e7S2tlprDIJCaKiISJYBSdkgSwxSD5A4yfV80KCRHEq685TJDIQ5sEhQ9oeEh5y/t2S/zinC/KBCaIRRncwrncGjj/zySy8+ueIHEI0CstufHwE3T6YWFVYTew7UlcBoBHCKAKWARDMh8F7rmxmpc0/E1BjSoIRAWdgiiClBG0pgibEaVuUW1lprjOv6oRwiCBFEMRoahmDU6DEYO24yDhgzCUOGjUBUKsIKDZmUoXMFGObDyGrpQ9fOURXx1trV8GTuptRKA8w67DhYq7F53TOolPsAMDQMHYe6+iHo7+nCrNmzcMkVi/HzXz6CSpJCiNDNkfAerjrddiByqHYTUFDrBrGAChAmQJgDmQj1aC6P6ctrNmULDj81nDN/wdk/BO5fsuT4tK1toJNgP4M7/vjjrbWWX/3u9xw/adK0sa9u3pVX0jwIBFyeod3YJ6UG5qtVW0TcCXCFXK2lR5wGQgAXMlUNzhc6lZuWM3P+sZh35PGIQgEYgHPuwimtQIhBrpSNSnXqgHEHiFFDSg9+8xu3X3rfj5dvG8T4f8Mdw4cPY6WCCJVxzBCZa2R5hixzIWXuvVtV1s+hcMbJ/1ECZg0YE3/Q4CyYGxRCTA1VBWG+GE9BwUHAMHrYyE1rKH2ZmP5aCwugMXPmyUWl+sI9PXuGyEyXKOExQtRrQxspyBBrdMgppUaRESDkt4YaEIiQwRJLiCAUWistLQBG0aeMGmkMRgCWw5gRxhphVT7MKE2MzIw1ihCric76UEm70btvG7aufw5PAKirG4pxEw/GwbMWYPL0WSjWNwDI0d/XC+NzzdqAleq8vmrJQDkBKW3cPIg8d8nWvCNPwvTph2D75o0wIsKI0WMAozGsqRGHLViAlY88iQ2btiOK4oEQ1QsX1YyNUC8iC1jiQCYwNyeCMAHqb4QEYEyAUIq4UMCePd2sY29ix42f9JajTzllCiFk9aLly0l7S8v+Hm7RokWMUqqPmjfvoKamhkuNFWbTpp2E8QDlclIbzyu9fr+bTON7soweNHxe7jeFZvC9u+X+711irY1Bj9KglEB7o6RcgMIx0bt7um19XaxOO3mhsEnXbz7wng9cvn79i9tvP+qo8IYbbsjwBj1Kw+qDgIuiyXPbn/QTrQ2SJHFDE713S6swuc9pjdZI0xwidEgjpa8zOD8nnDEXPlq/GJzRuRqZAYExzBpLUE7K9cYYumjRJ/hLL7Vj2LBhpqOjg27b9lKzlKaOheFwy4ww1jSwlDVwgZgwG1LGBAWJLWX7QNhuBhtTIppBQQxgLLFGCGIIjCTESKtFlwXbpGFjrc0wAPUyV8O10KOYSJvTSo81ee9AvYcQ8DAAIwSVpBsvrX4YL61+BKPHT8GsOUdh2szD0ThkOPr6K0iSMiilUD5ScjTCgY3bTby1MDZ3nlAZ7OjtQVN9IxYsPAtxMYKBglYS/b0pvvuDe9HV3YUoLkLmuWuIdjowNXpebfxVbWS0C9Up4SCcg1LukV0OykIwHgCEggkBaxnbuHF3fsS8g8aceu6iGb/71a+eX7RoUS2orBmcb1PBuRddtGDqwdMPXr9ph+ztrfC4QJDlqWNBVNkB0sH7uZK1oRjO6+U10qzL1fYPI52seVWUVcIq5QvGgM4llJZOHo1oFKIC+vaVzZBhDeqtZ58SUNn/X1df/o7FlNJtS5YsCdra2t6QxlbVgBwaN/NQBLFS2pT7E1gCpFmGPNO1Cawyl76FJPdjppwBWkLBAwPxuoiSUe5my1EGxrnbkaujnHxkqH3uIQIGJlwjzvTpS1R7+366G67Frh+vVEPL6ZjOesfUM2A7YIERegTpz/uZbEhpGgRc5ZQVrCGMcdOPfpRQAqWJpZTavj7SrEk6mlpeIpSP5ZRN5wEaMk2amSiNmTN33pxhQxpspXef6eruoLt3vIZt27ejWhUOoxBWG+zY8gp2bHkFq595BIcfdRoOnjUfiGPs6+wCpw6i0N6judHB2vNVNZTOYZXLRWGBbTt3YstruyA4h9EKlbQf/X0VhFEBQVSo5cxuIAjxmp7Go3SOrkarBFNCQSgH9jM0AcoDMBGCBSG4cGTqOC6QrZt2khMXTrNNzfVvb2gY91+LgO4qN5nXiOiUGgClaQdPPnXoiLH24VWPGVBKKpWyQyeVrIWSUko/Eip3c7RzV+CsQrYuhFTemym/i1iYmvKxo+5Y41nx2g502mqCYiHG3s4uPWHcaHvJRW8Ndm/d8O1rFl/2UUrp7rd/4hNv2DBy8NFUF/I4CkSqtOlLKkQQBpk6alOe+cGQeeYMLncGB1goncNkDJpRgO2fdhJqPdHY1coYIbCE1jQdLSWgxsJSS6wioIbhj6h2kQH9BNcmvwZrNLYP4h1Wn+z7i77uPgCv1sLpiRNHMCsmFYBpSYaDjRX9hx916uGHL5gvrOo3Hbu20y0bX8XqF17A4088hs0bXgEARGEErQ12bHsVP12+GetePhTHnHgehjaOwe7du0Co69CWUtdSFl0rlsPzV93Poqjgu+GlZ+0INDU1QSmFTCmQWkdHVULTAyNwnVHEApZy9zpzXo0wAUKrhhaAixA88PciBCUCYVREbyVjXV0VM+aAA059+6VnHEAI6Wq1lrQRPySzyrN7//s/PH5Y8wFnvrazy+zt7GalOEaSpPtPC5Wy1tjnainVNhFVmxyq/e5jtK+1VHcSL7NgrYdzra3pwFfXQTGuQ8fOTjXxwJF4+zkn8n27t/3Lexdf9inGWOW8885j7W9wY5s+vd0CQBAENBAhkbkxaZIz8KA2xy3PMuSyamhqENRtoaQEEwGsoTBgv9edyDzdijLmUEsCUEs9A4PCUIdmKmWgtTV/RsaP/JH7P8KvXfQnJIYWAdhDgJVmz6ZNuwHsnjVi1nObWd/0xx/6Tferm7Y0nXnO+ZMXHLmAc9pgDpx5HD147ok45sRz8buHfoNHHv41tm16GYQQhGEEJVOsWf0E9uzaiZNOvRDjpkzHtl27IFMJTrjT4bSotSJVOyVMjfjsar3GWDebQltkXi2OWPzeGOlqcbwKSjnP5gdpMgFCOSgXnug9yOC4AOMun2NCQIQBKKV0y/ZOefi0acVRw0YuAPDSEsC2AYQP3vmmHDz5yPEHTh3y8BPrMpXrsILcJ/jOoKRHhKR0GhzaeFpSntW8n1J5LV8b3JvlyK160JwBR1KuNmIaaxAFIXa+tt4cftih/G1nnozOjh0fXHzlRV++f906dtsnP1nsa2pS1113HQcm/eUWUP3V9YNemuSer/+jf7T+D7zBX3KsBzCTLVr060zEAbdQyNOMSKnB4EZpZdmAoVXvq+fKKVcpgCpY6/LY/ZtzhOtR83Lf1LLa3gzv9QixMKC+mPJX62fav7Ag8qd+RoBFDABW724vA3hqwtwj92xes25v+/LvvaOrt/fIgw6aIsp9fYYxS0PBMGn6UZg8fQHWPP8o/vNnP0TS3wUhOCgB9u7Zivvu+RqOOelczJx/Arbv7ECapuCUulqdJ2FU64Q1JTPjyPJV8oXT13GtUrADc9xrbBTrK/s1mTxvZMxtbmBuUi3jHFSE4IEPJYMQIggRBiGEN8C4UCR7dvfb4hFj7OiJBx4F4AeM0sRaS7gnuVoATY1NDW9lvGi3btlDLIBypYwsy/bbiWUufWuJHABOZDaQxPrfMzWjc4pS1ppBSan1RUmHBoEwBCLEvr27zLy5U8mFF562e8rEA9910PjjHwCAM6ZMUQAyAPgF3hzHRZe+p9fAQluHTlK4ezcKWdYigcGbk1M7MwB1G9TvWYeXXSc+Z6vORndWR2pDCgnhllEBxsjfY1yVBWqFXgoAm599bMuNN974ndu++u2tT//ut9fVRfFJDc1D6N59e42UKYXZjfq6RkybfQzGTJyEn//4+1i/9hlw6jidlUovfvOfP0S5r4wjFp6DzTteQ7ncC04DEFP93sTrdDq2i5u9ZKp6AD50dKJPuurIvYaJ6+WztaZcx4kVTt6RuZtrBwrAeAARxOBBBB6GEEGMIIoRRgWEUQQuOMK4gCyzLM8MmocMOeWM884bfv+Pf7ylBppYa/HRj360qbl56Clbd3WYvT3dvFgKUU7LkJl2fLg88yil9B6vep951okHPbzBKb+Qaobmq9m2qiXp2deWGghB0dPTicMPm2/PP/+t9Affv+uZu39035hjTrv4xpAHJIhDTSlQKsYIwxAhZeBCQsBAGgpAuoxUAzAZjAEknASEH9/jdzmftjABIwFjstc1vitQcAAKhsJ7GDHoMUA94ZJRAU45lHFhjfJ5hGWMap2nxYYhB9c3DEd/X5nINCcUxM+mU6/zagOzxWtqQz5U/L1+fFslIfuyADWoqhq4FiELQ3zNiAlYIv7e8+GqJ53edtttSWvrg79qazth95NRVFl48lvPq69rNt09+4xGRvfs24YdO7dgePNQvO2CxXj04V/id7/9sUNlBYPREo+u+AlgLRaceA7Wb9HIyhVUZW2sz8lgiaOuWep0S2tAiJsPU+UtgfDaWvR1Fc9wYk56gjCPRgagnLm8jQfg3LF2RFAADwKIMEYQFSDiAqI4RhhGiMIAIQPt6jV61NgDx7zzorcH9//4xzWUkgCw0pjDp0w5OPjd0xul1jnPUiDLMshcQeUDRlb1bA44cYPsXB0ud9IHtdFQ1VByUIw8OFGg1FNhKYzOYK1Ex75O9uUvL8WeXR0nHHncySfVNTaR+lI9iqUiCsUY9fUl1NcVUYxiFGKBQhwhCkOIkCMUHFEYIODM9XNxC+Z7uwT3mh6wsMT4ge3EE3YGCNI1OLg2tYUAhkLWaEVOccsl565FKc8dlC+9OJBUGspktr+S0o49vdjX3csY50gzDS2tUy+rtrOogXNU83Be4JQQgBP6uhBPuU5rzkE5c0y4GpnNAQqOY0l8niHeKA7fAKBtbSdoSsnT61/87ZdHHDDmwPkLTpjT101UuZJRYy2kzLB+8wbs6ujA3CNPQ6mhGb/8ybdhrAJjAawxeHTlT8EEx9wjz8Krr76KXKa1lWXswH5Vlbkgvp7mHrtpcQYDxGa3Aqp1TYAS7jQ7OQMjDvYnwuVpXEQQ3BlZGMagQYQgjBCEBQTVx1GEKOIohoz29Et10AET8MNvffMsAF+qGpwFwKdPnnZoqW4YNm55xFgCkiQpZOpqRnnmjEz5cbdSZjWjk977aT2wa1fZJdYaYJCoDfERDqXUnRnGoGSOPCtDKoVnn30GjAk01DVGezv32L1d+2woIkRREVEhQhxHCKMiSvV1KBWLKBWLaKgroliKUF8soqGuDsVSEaUiQ4FwhCxwkm6Baz0JRbWzGV4mYMCJaO8htXFzuqWEAzYyAyslMi2RqhxJopGljo6VpClymSHNcqdMpa17LUlRTlNkSe65pzmUcsTYaglF6YGw25oBbUtlJELGQChBV0/nfh4qDgtgjGGgNW9g2HxVqtl4djsXATj1IPQS/NHJIv+PjY4Ycwu1tu1hQu768Jix4786dPiYyXv27tXWGGaM2yR7ervw5FNPYd6h8/G2iwr46Q+/Bq1yMBaAEIOHHmhHIEIccvjJeGnNy8jzzLcLecLx7yWj3sVRT94mzI9p9PJ7lIGAgVDXrkSYEx9iTICxEEwIMBGCiwhcBAhDF0byMEIYxojiAsLY3cdRhCDiiAsRklybqFDCgZOmjfF8ME19/iamTJs6uj/JsbtjH9G+AJtl2X63NE+RZQnyPHNiKmkKmbkB70q6upuSriVDyxxa5q6HycP/xkhY45SptM5R6e9Bb3cXkiSB0RZhHKFQKsIyC0oJCYWgURTQOA5oFEU0CCNaKMY0jiIaByGNo5CGUUDjMKRRGFAeUMq5pYxbyhinjDNKCKEWmlorqTKSGq2o1ZoqZWieG5rlliaZoUmiaTnNaTnJaV9/Rnv6y7SvP6O9/Qnt6avQ7p4K7e1NaG9/mfaU+2l3Xx/t7e+jff0VmqQZrSQV2tfXR8vlCi0nCZW5pI78qr1xufBbqqoatGPAK+OmCVVRMk2E5QHjgtqOrJJsAYBhh41yA1QaClYZAxDh401H57LM8f0s3Cgua1zrDd5wE4dhgTbb0rKcAvqB3/3uwQ9rnewbNnwEq1QqpjpWDIwgzxI8/tgTGD52Os56x7UglEPr3IEZhODX99+Fza88g4MmTYGxzBWuCYMhFMxL6jl8n/hoyikKUM6dF6MchAYOXWQChHsD49zlaiICr+ZqQQEiLCAMCwiDGEEYOjJ4FLmQMowQxSGiQohiIUQhFIgLAVKpqaFAc3P9CACCUWqptRaXXrqoYfe+fWfv7eq1SSVj1lrkWQ6ZDza4FGma+Jt/nCXIZAopM3efZ1Ayr7Wkaz8+SfmGVGM0pMzQ09eLrs596O/tgbHaNUVSCkI4YCkoCcBoCBFECMIYQRQhDCMU4gKKcYxiGKFQKDgvV4hRKhVRKhZQLESI48ALmXJEAUUYUIQBRxRwRNxrKYI4+qlXNPKiWzDaaSUq5QRW89x5sizLkWc5KkmOpJIhqST+nHiFqVQiT3Jkifu9LJM1IkCeScjc1Ngk0vNNlda1CaZK+4UGAkqFKcSxjQJs6Nq2YS0IsPplaUeNQqF52DBRLqcAEaA0AGXMC7ATGMJACHP9aiDgIqhJly95gxlde3uLWbSoNdj+8iM/febZ331l9MihaG4eilxmVpscMnPzA7Isw8OPPooxk2fjrRfdAMoFjO+EJ8Tg3h8tRe/eLZg6bRqk9CkAC6Bp6AB4xgEauAmoQvgZ3wEs46A8ABUhKAvAWAAhnCejXIDx0AMjIXgYOWAkjCGiCCKOEMQxojhGFMWI4xhxwRlcHAlEkUAUCghOYLRiUgI93V3Hz5kzp2Ssm++KCROm84a6xnhfZ5dVSlLlCbV5LiE9MJJlGXJvfHmeIM9TZ1R5DiWd3qTR0udyrju3CgoAGlmWoL+/H1093ahUKtDG1LqPCRgYExBceBEbDiEChFGEMAoRhjEKhYL7clEBhWIRxWKIQixQLMQoFiIUixGKcYhiHKIQBIgCBsE5As6dXgdl4NRz4ogfZesL8NIY5F6DI5cSqe/GriQZyqkztHI5QV9/P/rL/SiXy+jv70e5XEGlUkGlUka5nKCSVFzeOzjcVtLLCLhaptWmlrO5cHKguUbpHIIATcWYlHt7tv7u6d91fOubD0bvP3NqdvDMk8+Ii80HdPdXQCghhLod2xCGqha+JU69Q1vHRxUhxxv0sMAaba2lTz3QfuuWjS//9uAZ06mxMFmSgminL8rDAEYbPPboE5hzxOl460U3eNTRgNIQ1qZo/96XkfbuwuSDp0Dl2tHhWADDOCzhMKRasHZjh6nPxar5mHscgvIQhIfgogARROBCgItwIDcLQwRx7G8FhHERUVxEoejWXikOUYhChIETYKKEQ0lNZQ5TV1c/fPz48VENnps0aRLqGhp0R8c+pFk2wICoDqWvlgCyDHme1hSXakRkVW0mVLWpNgROsTjPyujr6UZvbzfKlYqT267KszG3K1Pf6s95AM7dbuOSzwKiyMXFURShWCx4L+eNqxijVIpRjAPEsUAchYgCgTCkCEPhJLqFU+Hi1NYk4kCwn7Z9rrQzMunEQpNMoj/JUElzJEmGcpKiP0lQKafo76+gv7+McrmCpJIiSZJa+J1mA8yRajnFGZ5HbqUcKJkYx3avyh+AEmS5MlEQUUFMsnfvjp8BSHp7twcgBBdccOmEQrEhTJLcUi58x7UrqTiUjbn80zjQhAkHZb9Rj/b2dk3I8dRam/70rjs+UO7ds2ny1OksSbX1YzOhlEYoIvT2pvjFbx7BsaddiJPPvdixcogBpRwy7cZ9P/oahjfGmDR1BpIkh2AUIAKERWA8dPQrFjkgiQfgPATjPicLIrAgBhOhz8tCiDCGCAsODIkiiDCCiNzzMCoiikuICgUUvJEVohCFgnMAkW/cdQ2wBHkORFFJl0olWysLDBlSQCA4qVQSN2SiunCU816qVuzOa+CIrjJJtHRsbaO9KKoDS1yNLnUkZQMQ5qSwKfVFW8bAeFCr3DuoNUQURghjV9eIogLiuIC4EKNQLKAQxygUI8TF2BlbsYhiIXbGFgQIA44gcN3KgXAKU1VJt4GipvUDAJ1WpFOXctJ1Wa6QZK5fLcuUCyGTDOW0gjTJkFQyVNLU5bByoEtC6QG4//VQf/V1V3St5nMWBhqw1O/YrgeLUm5GDm3kKu97uP2uZfe3tj7IgQMya0wwfty407t6syBX1DLOiNGqpurswEo3cUYb17wrAg7xhnVw1WOlamlZEjBqnn/koZ9/7LSzL72r88ApZOOGtSQsFJyUhbaor29EV3c3Vj7+DC58701Ik1489IufOjCDcvR0bsd/fP/LuOiaNvQnKbZs2oRCqQ65Up6sZUHZQHe88fky9cRk4jd+whg44+AiBAsCvy5DCFHN10I3/CSOEUcxokggDkK//rhLXyKHcoK4SMNtgprs1w/nFMj8yFcv5por6VWSlEciB1Sl3GJy6JvDYasCN8obZuL64ax2i154NQxKwWgV/RGgIkAgQgTCVeujOPKG5rxboVBEIXb5WqFQQKEYo64Yo1iKXN5WiFCIAxSiEHHIEYYcYcAQcuamv1DmJAEoqU1fMQY1RDH3ymKu/d95tiSRSJIMSZohSXIvxZYgSVIkSeryOTmoQ3tQEbtaAhlc0K4+rxqhazGx+xE7KKXIpdQjRw7HkKaw77nHHvsqIbSzUnmy7tOf/njfuy571wUjx06c98KrXcaAgjFGrFPw8c2Sjj7nQBfAEAoRcHBB3+gWh/b2Ntnaujxoa2v50Zjx0445dP7x7+vo2Kv7K/2MBwGsl0pobmjE5q3b8PTqTXjvTbeie98erH7qUV8CYtj86nP46fduwwXvvgm5odizpwOlYj3SLH2dmBI8GZnWOgFILdLi3uAEmHAOQATVsDJEEIUIwxBxHCOKA0RhiEIkausuCP2QE7/OstzJMJQrZbavsm+g4rt9+z709WWGUgYlHTOkClm7plPtxU31fgXbahOkMQZpmqFSKSNNEyhlvRRb4BNVDkYDUB6B8BCER2AiQsDdREsXD5cQx3WI4yLCuORCx0IBcaGIgi8BlEoFFEsx6ooFlIoRCoUAcSQQRxxh7L+44E4xmfkxS5S4AiixUNbfDJB5Cb9qHa3iDSyppChXUvSXK+jv60d/uYxKpYIkSZAkCcpJBZVK1QATJD5vq4WRtTw3r3FLpZSvU6dCTQqdMQattS0WCnrapNH8te3r7r7vvrt+9qUv3Ra++91vy7VWhbeff8nlmhYa9nYnhnkrclVECm2Jozf5Ub0aTjbMebg3vsEBsG1tLerqq5eKB+658+OvbV37yHELFzJtmbaEg/EQhAsoGDQ1DsXzz67H5h0Jbv7CnRg3aapTqgYBYxxrnluBX937LZxyynEYNmIEpDGIi3UukhLVKCpGEJUQREWIqAARFRGERV+4dmtRhCW/LksoFEqICjGiYgHFYhFxXEChEKFYiFDyIF0YMYiYgwsOAwKlgTSTyHJpLUCTJNm+cevGtGZwW7asJR179kZRVHRztf2gBW2ckhIGiaoMrnBIpV3IVSkj88gSpRyMB54OE4DwAIT5Ngbuk9UwgggLEIGDWcOwhDAqQoTO8ApxAXGhhNgjkXWlEkrFgkMii3EtjIyiEHEYIgwFwoA7zyaIS1opAbWkFkIMtHE4/RUnSCqRpgqVLEOlnKJSSdFfSR0AUk5QrqSDgJEESZohT139rWpw1e5tN2lzUB7nyd1qkJiS0f48wlHeGGPIshRRKORRCw4NOndv/eVPfvqNT65atYrnec6nTZuWfejjHz1z3EFTj9i8vVNLDSpEDEuIlzYlnirnnivrhoMwRhEIAc4E3iSHWfbKDyxjrPehlfcvlrKn85iFJ9okVSYIS+A8AhUC1lIMbRqOJ1atQcqH45Yv3om65mE13UjGGH73qx/h4fu/j1NOWYigUIKyQFyqh4gc0CGiOmdscclv9AUEhRKiuA5hXIewUI+4UEJU8E6g4IyuVCyiWCygWIpQ8PB/FHG37sIAjHEY+BQlN8hyDWuZ4hyob2r+7bqn1/Vba10leuPGjRUNs655SDNRuTJ5LqFMlZ61v9CoMRZ5LpEkKdI0RSYltPZ0IyrAaOg6YnkEJmKIIIIQzqMJ4XcYUYAIShBRESIq+kTUebKoUESxWIe4WEShroRSXRHFosvdinGEUlwFSUKEYVDzaiFjEJw42J94IpZXs3Lzr6tzyOBC5UwjTSQqlRTlcob+Sob+SoJykqJcqaC/XEE5SZCkzhArSYKkkiDNUjd4I89cI6lvs8mk93IyQS4zKJVB5Q6xNFr5rgmnlcgoQBlFT3evKYg4P+7IQ4Okf+evV/7y5+/u2tG1/a677uIf/OAHK1Onzpx76unntKYmati0vRNUCOqoSgKacK9JSWApg6XUjZoCc3MQBPnLh9e9IdK5leqYY47hW9c8uWb1UyuuOmjcSD5vwVE6zXMUSiVwEfnaokVdXRNWrHwB46YcjrYvfgmU1/gboMzi3ru+jNW/ux9nnXoCBONgYRGFhiaEBbe+grjOrblCHYJCHeJCEcVSPYrFehSLdSiW6lCsq0OxWEShWEBdndvwC4UAdcUQpThAIRKIIoYwZhDCDX+RiiDL3dCSNJHgDJZpbbdt2dgJp7AI7mda95256PIHhxWiqVEhUlJpZkBgtVMY1gbIlK7VpKrqXIRSMAQDnD7PYufwdbWq8Ch1s+CqNY4qwzoII4RxtVrvaxmF2OdsIUqFoiskxoGrv8WRR4NccdEhQhShIBDcKScL6mQ6rJ9qqb3Gv/LDD6UyyKRCmmWoZBmSNHe5WuoMLUkypGUfMqbOY1Wh/sFM/6qQkjEuV7Vex9BYVaNCWo8YArSqNwMAyFJtrSV69oyZ9MDxw4MN65/78YtrnnzvqlUP71q4cGH0xS9+MSeEDLn7x/cuGTt+7oyHntwkCWUCcPO8QRkI5b7jm/g53xRgHJopKHidyTeTwQFYuXKlWrTcsvYW8pOhQyZ865TzLr9cS5vt3LMvbGxq9MNT3GjkQtyElY+8ivPOaMHNn92DJf90owcrOIzOcPeyT+K9w5tw3nmn45e/eQphXAAhLg0ilgEEYJz52QoOV3DlKA7uhzyKwOVsDvFmiEKO0K87zr1iNfNaoQbIlXUAnLLoL5ftqGEh7evsIMjkr1+vaZI/+sjKTcNHT0N9UzPZu68TggWwyJBKjUqSIstSN4cMTsWWMd9aQ2xtClKVwU4Y9w2l3BkapaAscLUN7tAeIQTCKEIUxS40jF0yWr0v+jg5jiPEsXDGFkeIIzedMwgEgpAiEAScwwmdemZFVWvfnQgLZd2wSJk7dac0M0hT5XK2RHqwJENayRzcn0ikWYakUqmFiNLL+7mOiXxAV8OagdkCqEq2aw/SED/TvNrZbg3jgR0/7gA695CDeZp0pZs2PPWxr972mW8C6D3tuuvC/7r9dkUI0cvb77nu8KPectYzL+/Kykl/IMIIeeZGYlnjOIGWcljqlYV9DGKIbyXxAxLfbEd7CzGUUtx799IPTpxy8LBz3nrGWffc94s8TXXQUKoDExzaahBGIG2Ehx7fgpYrbsBrr23H17/4BTDfRpMlffjml27BzV/4Lk4/9RisePh5RKV6F2HAMU84ZyCc+p4215kQCObWKWMQgUAoBIKAIgjdz4KAIayJ6lJYSyG1RJYZ5LlFnjmJ995Kqg8ZMoTv2Ph4b5b0rfUumPABohv5zc7XtmPixEl0/aaVpr5UoJUkR5K5kcGUBLCM+F4tx8KmBk7y13s3SxwKSbioGR5jfs5YEIIzB7MGQQQRBi4kjGJX3I5DhJHwjwu1/CwOQ8ceiQKEUYAwCBAGAkEovPa9UwwWlIFRagWHAQgkQGAYiAGoAogF0SRALl0omCtjc8WIVBJpapBWDKSiViqKJFUkqUjvDTWyXEHlOXKlvIy7zws9cGGr5Qavq2mMEwsFcTPBWUBRLMRk9PCR9MBxo6FUX/batud+9OyqJ2574P57nyOE4M477xTXXHNNRu64I/jGt39w67yjTr1h9do92LWnU8SlmGTSfU9lfPEc1o/RYmDCMeMNCBjVro4Z8N+TaHiTHNZoTUBI57dvv+l91xTF2HdedObs9vt+K6WEKEZFUB44BJxbVHKGJ1fvxo03fxb9Pd344Te+gVAUACrQ3bEDX7j5anzs1m/hqKNm4+nV61Gqa3CjuYgbJc38bIVACKehyQkC5iQsAsEQcD8XUDA/mJKACdcdri28mrZFlmkkmcvfKomEIVY11Qf82R3b7vv2nXd2VseF1QzuO19bumXsuJlPTDpwwYL7f/2o7EsyakHBWOBY2HCu1/jGvtocsloTX9WTCYBxp/tA3T3n3Leju1CyWtgOQwetxnFUy8eiSKAQx4jjCFEhcFSZyP2eiLhz9YLZMOA2iEIbhk7mQ2qgrED6+wzr7u5BV1cXujq7sbejE0k5sUoZa4xjlEudE60U0dba6iw33yzrpgQYWGYByiyYYCjxGChGxFhYrTVMTYodNUI2rIWxhrhmSGtrs9U4RaEUI02SPK+U17768hM/e+HZh+559NFHXwSgCCG45ZZb6OLFi+X06dNH3vDhj98+5+iTz3/ihZ3o6i7bKKonSa6sNBrSSuQWDmnVBkmmkCvrJbopSOCm2GgpLSHEEhHYN6XJEWK9gOqWu7/9pcWXFsNfvuOCMxvuu/8RaTUXcVgPSimMkQApobPbYMOmfrR97g50d/biv37SDhEUIUyInVs34ra29+Hmz38HR8yfgTXrXkOhEHujcregSmwXboCJEHCbOaV+yqsbQEm5E2uqgnC5NEgziyR1xpakbmZGd1eXHTu2gXXv2oSOjp0/2LdvX1+rtbSNEMMJIfAa/Hs3vLLm30eMnbVgytSp5uW1q9FYaABJUxAWQPMcRhkQo32fkdc18tQN6kNHMMcaoSwAFYFnlDhNdxGErngoBIIwRBg6QwuCEFEkEEbO4IIoQBAJB20HAkHALY+5DcMAxbqYFAsRoQKkIhW2be1Bx5496caNm/T6DRt6+sp6zd49u8u7tq63vT29myo9/a9K3d8ZRGJ3Q2MpDaM6LbOkIU9lfanQ1BGEPOeMEWOJ6O3vGxaG3A5vqO8JCiVprSEiMNYaSmSuw0KxrhKGTBljCCDAhYvKZZ6zLEvD/qRcIEbYESOH7jMasFQgTYzduGEz/d1DD1c6Xtu8DkDiexCd7KYBZsyYwS9f/P5zTj3r7bceMnfBxFUvbUJfalFsHkoIsaivs7DUQMPlxPCDD3MloZRxUubEIIw4rFJobqrnTUVFsv6KwJv0aG9vN4sWLWft7S1PfOMrn7/8mrD4nUsvOL3uN79ZpXv6ExrE9YRYDq01GAuwuzNHsRjiX7/ydXR3deKxFb+BiAIIEmHTyy/g1pvejZtv+wEOnzMZGzdvQxxy8DBwoaNgCIQH3QRDGLjZeI4BVB28yQBa7SixyJRFllmkuUEqgcSPM86THFr1ySnjxgUbVz366B23ff55R2hdgkHtOUsIAPzkVz/+5cgDD159+JHzZm3cvDEnPAqCQgCSpzAmgtGq1ltUKxEQDAjbeCEg5smhTPhqPee15j0RCIggQBiGrlEvDF2cHAUII+fGWcCd4C3jJohD0thcRxsaC0QIikp/t9322uaedWvXdW3buu3l1S+8sHXHti0/2/DCi9u6u1/bB+C1N2ys5AqX1I+OMq2trZSQNjNr1oLD4zj8xuatWyq/fejJvVHkCLLSAJwBYcQQBQGC0G1qglOIMHDwvweqAAOaGDANKFWUzzy3TezZuXUP3ryHbW9vMQtbW/nKtrafLP3CLf2lyC475+xTJ6x8fK157bXEhkFIKYWTqxAcm3f2IxLN+NLXvo4rL3w7XnzuWUd+5wKvrH4at370CrTd9i0cPnsCNm7dCxEEEIEbSBkKhkC4c8sFAWPWt+64Qrm2BMo6VbRcEaQ5kEpncJUkRZpksIaip7fbTJ06Ruc9W9Su1179l2Tfvh3Ll1vW0kL0fj2hy5db2tJC9JnveO+l5178nqUvrd9jfvVfD0ZNjQ1EydSN7fFsFAsLTWyVLeWms9DqTGjhWiD82CNHDhXgXLgB50JAhBGCIPBsfoEgCCAYBaWwcchNY33BDh0a0WFDirShIJCXu3Xn3r3bnn3uia0vr133+OOPP/aLDU8/+iowoDNV7Qv7kTHspSUrCLACK1YAwAoMHz7cvgF27GpPmH1do5adNWtWcfXq1UMB5ACa/7y2yJ/VKSG+xW+zl6Yg/8P3/LsGmAtbW9nKtjaFMJxw69fv+rejTjj19K3bM7y8oUPqHLy+rkQKJYFCMUCJW8yY2ISuHetw2YXnY+O6F8GD0MH2eYppc+bhX77yPTSNORgbN+8GZwJxFLihlAEcO4nDzQinxDe1EihDkOZuoGaSAWlqkeYKlVSiXMmhco3e3m5bXxTpCUeMi5/69fK7Wq+/7H3W2p4lS5aQtrY2M9jg0NraSpcsWQJCSPEj/7Lsq0ec0vKuu5c/kKx7ZUM0bMgQonwDapUmY/xQPuLb/kmts9qrG3EKVs3dhAspecAhmEAgOAIRumY/osE4dBxx09xYJCOGlXhdHQfybui0Z9P6NS++8tyTv3v43u986+6eLNvoOuLdrv7rX/+ar1jRQVes+KrxsLIZ1Nb/5lpV1OcH1g6SzvoDIlrkT0trDT601m9mQ9vvmDdvnnjuuWel1mbIdbd89tPnXnjBxTY+oPTSmr26uyuzhUiwpqYCqStyCCgcOKERr65+Ah+46jJs27IOIi6AgSBNyjjo4Nn4xL9+DTPnLkBXZx+UZggj7tDuml4Mgayi2xqQkjiPJjWSFMgSjbSSIcklMg10d3VbrfvkqcdOC3a//PD673z9C+evWrny+WM/8Qm+sm1gMON+127hwla+YsUSPXLs7BnX3XzLj4444fTpy3/8ULJu3baorq6O+IvoMkYvS2+pcWx/7qBowhwfTQTChZbUJ6ZhiCAQYJSAgjiPyQPT1BiboUNjPqQhAtN9kJXOHa9tfeXZ51Y9tuqB+358744tW56t8g211uz622/nzZ2des2aNXbwVJI3+UGwcCHDypUWCxeShdW6VPW6/PfrWvr/isEBwMLWVr5iyRJNCLFHn9lyyYVXXnnDgdMOPVTaOuzuKCtZ1ogjzurqKBFCYfLYIdj60jP4wPvei5dfeBxxFIFYikpWQdOwkbjl05/DogvfhUQT7N5XgaUMQSAAS6GtRWY0MmWQSYssJ0hygzSTSFIgSTRk5ubg9XZ3W8FkdtS8cVH3rhe3PHDfTxa1//sXn7rllt/ytrYT1Ov2y/2PRcuXs3ve8Q49/bDjZ73vgx+4a/7xZ8y8/5fPZI89vpYxXuTFQgzmh7QTa51MAXfyYZxzCOYgVhZUu2r9jGy4QjTlDFExQn1DyTbUCxLQDKqyr6tv784XNry8etXTDz/44xUP/Ox31TCRMYYpRx9dWtPfn+Hpp/Wb1YP94/ibHfTL998vbjjjjAzA+Pfe/JlrFpx48nn1QyZOyU0jtIQitkIDYWmRaEwZ14QXXnwZH/un9+KlVQ8i4Bw8DJFUKhBC4PLF1+HqG67DyHHjsbdbo5y4qbKWALl1zKQsh6/dGmSZRiXTqKQGvX05unv3qRFDQn3EIaPCPRuf2/iTH33/ip9+72srr/vyl8M7brghf/2G9wejk6uvXiq+/vVr5LCJUw75+D9/6otHHXvKSTv25Hj82a3p1h27A5UbGvAiCmGMKKRgXIBxgkAIhIKDMadma6x2st2MI45iNDaV0FAnLJBg397X0PHa5s0dO7c/sPXV5+6/59v//jiALmBMadysiQ2qu3NUIiXJKmkKUTGE0h3lPXv2AVD/WHP/vz/I1Vdfzb/5rW9JJSUaxh007/xFF19+wKR5Z40aP2n80BEHmIa6ehNToK+3h0VxhLUvv4hv3P5J8vSK+wAAxbqhyPIEKitj9vwjcfm178OpZ56D+uaS7e6D3dVVRiXNkUtCMkWR5yBZZpEkua2kqU1zo+MwMiOHx2Fj2I/t61c90v6tb334oV/+9LHly18MWlpm/sGJTn80Hbh66VKxbPFiCWDkJz5/xzVzD5t/7YEz5gzrqSj96oa9aufOlGlpqZQ50bDggpIoFL7rVSCMBQqFAKVSAWEgUOnvxq7XtmDTK6vx0nNPYc3zz2Hrxk2rdHnn1xEegKbm4QcEgo7UVpakzjUx+TqqszVKB9sV699aBPo7Ojoq//Bw/zgGp0AXfeFscs1hh0lrLS02jztx1uFHtjSOmHjZjNnzxdRpB2P0mLGWiqKlnBKV7MOD//Uf9p7vfpds3rCJxFEAhhx93TshghKOPelUnH3euTjsmIVoGDHWGgqUE5jeijHlsrS5BkAZJRoImOZE9qBzx8atr7z05Pdv/egNSwFsbV2+PGhrafmj49PIn4uZH/7Up5QxBkef9LYjTj795EtHjBp9xZSZc4Ni01AwUTC5gk6ynFiABJyDAsiylJQrZdLT16s7du1Ur7z0PFv93FN088sv5Xt27+2BpkPCIEKpvk7GxXpJCWmwKkeel3usUiuMkQ9xnf22UXavX9PRUf6/lIf84/jbh5itra10Q39/eN/XfzSqt3d7DETnlIZNPHHEuLFNoyeMP3jKtEPCcQdOlgdOOiA4cPwY7Nq+Xf+8/T/Nb3/5X6Sndx9hlJC0v5eUuzuyMBZq8vTpZNYRx7Ijjj1GjxozrhAX6kkQxSCUoK/cj13bdqK3a9+qndvW/+qV55/+j1/cc/ezlFLMveoq8fTrZnr/VQYHuDFWfrKOARBOPuSow8dMGHfu0FEjjq9rHDqjWNcUciFAaAglFSr9ZduxZ4/ZvWsn6enuRU9npypXksAQi4Ay1y0bF0GtgdXSKi13E2tWWpM9qVT2pK2oTfXbZccarMn/wOf8h+H94/hjRzBu3DFFNkoGXVt2T816KocmSSUC9FASN9UPHTa8Pm5snNo8dMiIMaPHjArCRmzdsgV79nTAEmK0VpBJb2/SveuJ/n2bHwPMnrGTJ1fmzDs8ETxuJEKMFcyqUqn4EgvCrfcu/8HuXZs3bwEAay1taW8n7X/B0M+/FGEmixYtp/f8+EJtnHytADAUiCbwuH42j0ozgjCaT3kwhlgWEmsIYVQIJiznLOUi6GKC91BOOigl6yuVdE+WJS8XCsW1qUpTvbdnX0fHmv4/8dn+YWj/OP5ij9d04Ly6IvrHcSOa+9NKQSs1VuZmhDa0IZUZt8aKuiEjhjY3Dx8ZBPwASvhoDcOkyqCk7IDOf6cqPc90dXWvziu7HgXQ42H5/RpCrbWkpb2dtre0mL90jZK/6qu0ttJFa9aQe+65Rw9WVAYQACgAI0WxOJyMHdvAisUCaKne8lwZpXr1nj17daWyQ3V0dKQYpBc8+ES9zsD+YWT/OP5qMAX7TwZikyZNYoXCRF4qxVSI0NbVJWbt2rV6/fr1DGjmU6ZMDKwVoQkEJZTaSqVMslzrsMizxhETskXHX5suWXL8YIMijqW1BG1tbf/P1qnXvmqlaG2ltad/weHquq3V6eR04L3+SuP/x/GP43+0gslfuuDI/mv+f3b8f5A/ldiBLAetAAAAAElFTkSuQmCC" alt="Grand House Logo" class="h-24 w-auto object-contain transition-all duration-500 ease-in-out" />
+                </div>
+            </button>
+            <h3 class="text-white/70 text-lg mt-4" id="click-to-start-text"></h3>
+            <button onclick="clearInterval(autoJbInterval);"
+                class="hidden mt-2 bg-red-600 hover:bg-red-700 p-3 rounded font-semibold transition-colors"
+                id="stopAutoJb">
+                Stop Auto Jailbreak
+            </button>
+
+            <div class="compatibilityMessage">
+                <p id="PS4FW" class="text-white/70 text-lg mt-4">-</p>
+                <p id="exploitChainLabel" class="text-white/70 text-lg mb-4">-</p>
+            </div>
+            <a class="hidden secondHostBtn bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center"
+                href="https://grand2255.github.io/" style="text-decoration: none;">
+                <button
+                    class="bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center">Load
+                    payloads using a PayLoader - External link</button>
+            </a>
+
+            <!-- Jailbreak flavor options -->
+            <div id="choosejb-initial" class="bg-gray-800 p-6 rounded-lg shadow-xl text-center">
+                <h3 class="text-xl font-semibold mb-4">Choose your HEN flavor</h3>
+                <div class="flex flex-col sm:flex-row justify-center gap-4 sm:gap-8 rtl:gap-4 sm:rtl:gap-8">
+                    <label
+                        class="flex items-center px-4 py-2 rounded-lg bg-gray-700/60 hover:bg-gray-700 transition-colors cursor-pointer shadow border-2 border-transparent focus-within:border-blue-500 w-full sm:w-auto mb-2 sm:mb-0"
+                        id="goldhen-label-initial">
+                        <input type="radio" name="hen" value="GoldHEN" onchange="saveJbFlavor(this.name, this.value)"
+                            class="accent-blue-500 w-5 h-5 ml-3 focus:ring-2 focus:ring-blue-400">
+                        <span class="text-lg font-semibold text-white/90 select-none">GoldHEN</span>
+                    </label>
+                    <label id="PS4HEN-label-initial"
+                        class="flex items-center px-4 py-2 rounded-lg bg-gray-700/60 hover:bg-gray-700 transition-colors cursor-pointer shadow border-2 border-transparent focus-within:border-blue-500 w-full sm:w-auto">
+                        <input type="radio" name="hen" value="PS4HEN" onchange="saveJbFlavor(this.name, this.value)"
+                            class="accent-blue-500 w-5 h-5 ml-3 focus:ring-2 focus:ring-blue-400">
+                        <span class="text-lg font-semibold text-white/90 select-none">PS4HEN</span>
+                    </label>
+                    <label id="nexHEN-label-initial"
+                        class="flex items-center px-4 py-2 rounded-lg bg-gray-700/60 hover:bg-gray-700 transition-colors cursor-pointer shadow border-2 border-transparent focus-within:border-blue-500 w-full sm:w-auto">
+                        <input type="radio" name="hen" value="nexHEN" onchange="saveJbFlavor(this.name, this.value)"
+                            class="accent-blue-500 w-5 h-5 ml-3 focus:ring-2 focus:ring-blue-400">
+                        <span class="text-lg font-semibold text-white/90 select-none">nexHEN</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Scroll Down Icon -->
+            <button id="scrollDown" class="absolute bottom-10 cursor-pointer"
+                onclick="ui.exploitScreen.scrollIntoView({block: 'end'});">
+                <svg xmlns="http://www.w3.org/2000/svg" width="30" fill="currentColor" viewBox="0 0 512 512">
+                    <polyline points="112 184 256 328 400 184"></polyline>
+                </svg>
+            </button>
+        </section>
+
+        <!-- Exploit section -->
+        <section id="exploit-main-screen" class="flex w-full bg-gray-900 text-white transition-opacity duration-700">
+            <div id="exploitContainer" class="grid md:grid-cols-2">
+                <!-- Exploit console panel -->
+                <div id="exploit-status-panel" class="bg-gray-800 p-6 rounded-lg flex flex-col h-full w-full">
+                    <div class="flex justify-between w-auto" style="align-items: baseline;">
+                        <h2 class="text-xl font-semibold mb-4">Exploit status</h2>
+                        <button id="successRate" style="white-space: nowrap;"
+                            class="text-base font-semibold duration-300 transform hover:scale-102 hover:border-bottom cursor-pointer"
+                            onclick="clearStats()">
+                            Success rate
+                        </button>
+                    </div>
+                    <div id="DebugConsole"
+                        class="flex-grow min-h-0 min-h-[150px] bg-black/50 p-4 rounded-lg overflow-y-auto mb-4 text-xs font-mono"
+                        dir="ltr">
+                        <pre id='console'><center>--</center></pre>
+                    </div>
+                    <!-- HEN Selector -->
+                    <div id="henSelection" class="flex items-center justify-center">
+                        <label
+                            class="flex items-center px-2 py-1 rounded bg-gray-700/60 hover:bg-gray-700 cursor-pointer shadow border-2 border-transparent focus-within:border-blue-500"
+                            id="goldhen-label-exploit">
+                            <input type="radio" name="hen2" value="GoldHEN" class="accent-blue-500 w-4 h-4 ml-2"
+                                onchange="saveJbFlavor(this.name, this.value)">
+                            <span class="text-base font-semibold text-white/90 select-none">GoldHEN</span>
+                        </label>
+                        <label id="PS4HEN-label-exploit"
+                            class="flex items-center px-2 py-1 rounded bg-gray-700/60 hover:bg-gray-700 cursor-pointer shadow border-2 border-transparent focus-within:border-blue-500">
+                            <input type="radio" name="hen2" value="PS4HEN" class="accent-blue-500 w-4 h-4 ml-2"
+                                onchange="saveJbFlavor(this.name, this.value)">
+                            <span class="text-base font-semibold text-white/90 select-none">PS4HEN</span>
+                        </label>
+                        <label id="nexHEN-label-exploit"
+                            class="flex items-center px-2 py-1 rounded bg-gray-700/60 hover:bg-gray-700 cursor-pointer shadow border-2 border-transparent focus-within:border-blue-500">
+                            <input type="radio" name="hen2" value="nexHEN" class="accent-blue-500 w-4 h-4 ml-2"
+                                onchange="saveJbFlavor(this.name, this.value)">
+                            <span class="text-base font-semibold text-white/90 select-none">nexHEN</span>
+                        </label>
+                    </div>
+                    <div id="exploitActions">
+                        <button id="exploitRun"
+                            class="flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 px-4 py-3 rounded-lg transition-colors">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" fill="currentColor"
+                                class="bi bi-play" viewBox="0 0 16 16" aria-hidden="true">
+                                <path
+                                    d="M10.804 8 5 4.633v6.734L10.804 8zm.792-.696a.802.802 0 0 1 0 1.392l-6.363 3.692C4.713 12.69 4 12.345 4 11.692V4.308c0-.653.713-.998 1.233-.696l6.363 3.692z" />
+                            </svg>
+                            <span id="exploitRunLabel">Click to start</span>
+                        </button>
+                        <button id="autoJbTempStop"
+                            class="hidden flex items-center justify-center bg-yellow-600 hover:bg-yellow-700 p-2 rounded transition-colors">
+                            Pause Auto-Jailbreak Retries
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Payloads section -->
+                <div id="payloadsSection" class="gap-4 bg-gray-800 p-6 rounded-lg flex flex-col h-full">
+                    <div class="flex justify-between">
+                        <div>
+                            <h2 class="text-xl font-semibold mb-4" id="payloads-section-title">
+                                Payloads
+                            </h2>
+                            <header class="flex space-x-3 rtl:space-x-reverse hidden" id="header2">
+                                <button onclick="settingsPopup()"
+                                    class="settings-btn p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white"
+                                    title="Settings">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="25" fill="currentColor"
+                                        class="bi bi-gear" viewBox="0 0 16 16">
+                                        <path
+                                            d="M8 4.754a3.246 3.246 0 1 0 0 6.492 3.246 3.246 0 0 0 0-6.492zM5.754 8a2.246 2.246 0 1 1 4.492 0 2.246 2.246 0 0 1-4.492 0z" />
+                                        <path
+                                            d="M9.796 1.343c-.527-1.79-3.065-1.79-3.592 0l-.094.319a.873.873 0 0 1-1.255.52l-.292-.16c-1.64-.892-3.433.902-2.54 2.541l.159.292a.873.873 0 0 1-.52 1.255l-.319.094c-1.79.527-1.79 3.065 0 3.592l.319.094a.873.873 0 0 1 .52 1.255l-.16.292c-.892 1.64.901 3.434 2.541 2.54l.292-.159a.873.873 0 0 1 1.255.52l.094.319c.527 1.79 3.065 1.79 3.592 0l.094-.319a.873.873 0 0 1 1.255-.52l.292.16c1.64.893 3.434-.902 2.54-2.541l-.159-.292a.873.873 0 0 1 .52-1.255l.319-.094c1.79-.527 1.79-3.065 0-3.592l-.319-.094a.873.873 0 0 1-.52-1.255l.16-.292c.893-1.64-.902-3.433-2.541-2.54l-.292.159a.873.873 0 0 1-1.255-.52l-.094-.319zm-2.633.283c.246-.835 1.428-.835 1.674 0l.094.319a1.873 1.873 0 0 0 2.693 1.115l.291-.16c.764-.415 1.6.42 1.184 1.185l-.159.292a1.873 1.873 0 0 0 1.116 2.692l.318.094c.835.246.835 1.428 0 1.674l-.319.094a1.873 1.873 0 0 0-1.115 2.693l.16.291c.415.764-.42 1.6-1.185 1.184l-.291-.159a1.873 1.873 0 0 0-2.693 1.116l-.094.318c-.246.835-1.428.835-1.674 0l-.094-.319a1.873 1.873 0 0 0-2.692-1.115l-.292.16c-.764.415-1.6-.42-1.184-1.185l.159-.291A1.873 1.873 0 0 0 1.945 8.93l-.319-.094c-.835-.246-.835-1.428 0-1.674l.319-.094A1.873 1.873 0 0 0 3.06 4.377l-.16-.292c-.415-.764.42-1.6 1.185-1.184l.292.159a1.873 1.873 0 0 0 2.692-1.115l.094-.319z" />
+                                    </svg>
+                                </button>
+                                <button onclick="aboutPopup()"
+                                    class="about-btn p-2 rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white"
+                                    title="About">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="25" fill="currentColor"
+                                        viewBox="0 0 512 512">
+                                        <path
+                                            d="M256,56C145.72,56,56,145.72,56,256s89.72,200,200,200,200-89.72,200-200S366.28,56,256,56Zm0,82a26,26,0,1,1-26,26A26,26,0,0,1,256,138Zm64,226H200V332h44V244H212V212h64V332h44Z" />
+                                    </svg>
+                                </button>
+                                <button onclick="themePopup()"
+                                    class="theme-btn h-10 p-2 inline-flex items-center justify-center rounded-lg bg-gray-800 hover:bg-gray-700 transition-colors text-white/80 hover:text-white"
+                                    title="Theme Customization">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <circle cx="13.5" cy="6.5" r=".5" fill="currentColor" />
+                                        <circle cx="17.5" cy="10.5" r=".5" fill="currentColor" />
+                                        <circle cx="8.5" cy="7.5" r=".5" fill="currentColor" />
+                                        <circle cx="6.5" cy="12.5" r=".5" fill="currentColor" />
+                                        <path
+                                            d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.92 0 1.7-.71 1.7-1.63 0-.44-.17-.85-.45-1.16-.27-.3-.43-.71-.43-1.15 0-.92.75-1.66 1.67-1.66h2.24c2.8 0 5.07-2.27 5.07-5.07 0-5.25-4.38-9.33-9.7-9.33z" />
+                                    </svg>
+                                </button>
+                            </header>
+                        </div>
+                        <div class="flex items-center flex-col gap-2">
+                            <input type="text" id="ps4IpInput" title="PS4's IP (can be generated if the URL isn't localhost or 127.0.0.1)"
+                                class="hidden bg-blue-600 hover:bg-blue-700 p-1 rounded font-semibold transition-colors text-white border-transparent text-center"
+                                placeholder="PS4 IP Address">
+                            <select style="background: transparent;" id="ps4FwSelect"
+                                class="hidden p-1 text-center rounded font-semibold transition-colors text-white">
+                                <option selected hidden>PS4 FW</option>
+                                <option value="4.50">4.50</option>
+                                <option value="4.55">4.55</option>
+                                <option value="4.70">4.70</option>
+                                <option value="4.71">4.71</option>
+                                <option value="4.72">4.72</option>
+                                <option value="4.73">4.73</option>
+                                <option value="4.71">4.71</option>
+                                <option value="4.74">4.74</option>
+                                <option value="5.00">5.00</option>
+                                <option value="5.01">5.01</option>
+                                <option value="5.03">5.03</option>
+                                <option value="5.05">5.05</option>
+                                <option value="5.07">5.07</option>
+                                <option value="5.50">5.50</option>
+                                <option value="5.53">5.53</option>
+                                <option value="5.55">5.55</option>
+                                <option value="5.56">5.56</option>
+                                <option value="6.00">6.00</option>
+                                <option value="6.02">6.02</option>
+                                <option value="6.20">6.20</option>
+                                <option value="6.50">6.50</option>
+                                <option value="6.51">6.51</option>
+                                <option value="6.70">6.70</option>
+                                <option value="6.71">6.71</option>
+                                <option value="6.72">6.72</option>
+                                <option value="7.00">7.00</option>
+                                <option value="7.01">7.01</option>
+                                <option value="7.02">7.02</option>
+                                <option value="7.50">7.50</option>
+                                <option value="7.51">7.51</option>
+                                <option value="7.55">7.55</option>
+                                <option value="8.00">8.00</option>
+                                <option value="8.01">8.01</option>
+                                <option value="8.03">8.03</option>
+                                <option value="8.50">8.50</option>
+                                <option value="8.52">8.52</option>
+                                <option value="9.00">9.00</option>
+                                <option value="9.03">9.03</option>
+                                <option value="9.04">9.04</option>
+                                <option value="9.50">9.50</option>
+                                <option value="9.51">9.51</option>
+                                <option value="9.60">9.60</option>
+                                <option value="10.00">10.00</option>
+                                <option value="10.01">10.01</option>
+                                <option value="10.50">10.50</option>
+                                <option value="10.70">10.70</option>
+                                <option value="10.71">10.71</option>
+                                <option value="11.00">11.00</option>
+                                <option value="11.02">11.02</option>
+                                <option value="11.50">11.50</option>
+                                <option value="11.52">11.52</option>
+                                <option value="12.00">12.00</option>
+                                <option value="12.02">12.02</option>
+                                <option value="12.50">12.50</option>
+                                <option value="12.52">12.52</option>
+                                <option value="13.00">13.00</option>
+                                <option value="13.02">13.02</option>
+                                <option value="13.04">13.04</option>
+                                <option value="13.50">13.50</option>
+                                <option value="13.52">13.52</option>
+                                <option value="14.00">14.00</option>
+                                <option value="14.02">14.02</option>
+                                <option value="14.04">14.04</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="border-b border-gray-200 border-gray-700 w-full sticky top-0 bg-gray-800 z-10 tabs">
+                        <ul class="flex flex-wrap -mb-px text-sm font-medium text-center w-full" id="default-tab"
+                            data-tabs-toggle="#default-tab-content" role="tablist">
+                            <li class="flex-1" role="presentation">
+                                <button class="w-full inline-block p-4 border-b-2 rounded-t-lg" id="tools-tab"
+                                    data-tabs-target="#tools" type="button" role="tab" aria-controls="tools"
+                                    aria-selected="false">Tools</button>
+                            </li>
+                            <li class="flex-1" role="presentation">
+                                <button class="w-full inline-block p-4 border-b-2 rounded-t-lg" id="homebrew-tab"
+                                    data-tabs-target="#homebrew" type="button" role="tab" aria-controls="homebrew"
+                                    aria-selected="false">Homebrew</button>
+                            </li>
+                            <li class="flex-1" role="presentation">
+                                <button
+                                    class="w-full inline-block p-4 border-b-2 rounded-t-lg hover:text-gray-600 hover:border-gray-300 hover:text-gray-300"
+                                    id="linux-tab" data-tabs-target="#linux" type="button" role="tab"
+                                    aria-controls="linux" aria-selected="false">Linux</button>
+                            </li>
+                            <li id="advancedPayloadsTab" class="hidden flex-1" role="presentation">
+                                <button
+                                    class="w-full inline-block p-4 border-b-2 rounded-t-lg hover:text-gray-600 hover:border-gray-300 hover:text-gray-300"
+                                    id="advanced-tab" data-tabs-target="#advanced" type="button" role="tab"
+                                    aria-controls="advanced" aria-selected="false">Advanced</button>
+                            </li>
+                            <li class="hidden flex-1" id="customPayloadsTab" role="presentation">
+                                <button
+                                    class="w-full inline-block p-4 border-b-2 rounded-t-lg hover:text-gray-600 hover:border-gray-300 hover:text-gray-300"
+                                    id="custom-tab" data-tabs-target="#custom" type="button" role="tab"
+                                    aria-controls="custom" aria-selected="false">Custom</button>
+                            </li>
+                        </ul>
+                    </div>
+                    <div id="payloadsGrid" class="space-y-3 overflow-y-auto flex-grow max-h-[calc(100vh-250px)]"
+                        style="overflow-x: hidden !important;">
+                        <div id="default-tab-content" class="bg-gray-800">
+                            <div class="hidden p-4 rounded-lg bg-gray-50 bg-gray-800" id="tools" role="tabpanel"
+                                aria-labelledby="tools-tab">
+                            </div>
+                            <div class="hidden p-4 rounded-lg bg-gray-50 bg-gray-800" id="homebrew" role="tabpanel"
+                                aria-labelledby="homebrew-tab">
+                            </div>
+                            <div class="hidden p-4 rounded-lg bg-gray-50 bg-gray-800" id="linux" role="tabpanel"
+                                aria-labelledby="linux-tab">
+                            </div>
+                            <div class="hidden p-4 rounded-lg bg-gray-50 bg-gray-800" id="advanced" role="tabpanel"
+                                aria-labelledby="advanced-tab">
+                            </div>
+                            <div class="hidden p-4 rounded-lg bg-gray-50 bg-gray-800" id="custom" role="tabpanel"
+                                aria-labelledby="custom-tab">
+                                <p class="text-sm text-white/80 mb-2" id="customPayloadUpload">Upload a custom payload
+                                    file</p>
+                                <div class="flex gap-2">
+                                    <input type="file" id="customPayloadInput" style="width: 150px;"
+                                        class="bg-gray-700 p-2 rounded flex-grow text-white border-transparent focus:ring-2 focus:ring-blue-500"
+                                        accept=".bin,.elf">
+                                    <button id="sendCustomPayloadBtn" onclick="Loadpayloads('custom')"
+                                        class="hover:bg-blue-700 p-1 rounded font-semibold transition-colors text-white">
+                                        <svg xmlns="http://www.w3.org/2000/svg" width="20px"
+                                            shape-rendering="geometricPrecision" text-rendering="geometricPrecision"
+                                            image-rendering="optimizeQuality" fill-rule="evenodd" clip-rule="evenodd"
+                                            viewBox="0 0 512 512.006">
+                                            <path fill="#fff" fill-rule="nonzero"
+                                                d="M11.671 160.968L498.394.692c8.503-3.038 15.951 4.41 12.915 12.915L351.027 500.328c-5.264 15.865-27.364 15.388-32.617-.357l-71.675-234.703-234.703-71.675c-15.889-5.275-16.073-27.373-.361-32.625zm13.952 16.188l226.175 69.064L465.84 32.177 25.623 177.156z" />
+                                        </svg>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <a hidden
+                        class="secondHostBtn w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center"
+                        href="https://grand2255.github.io/" style="text-decoration: none;">
+                        <button
+                            class="w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold disabled:opacity-50 transition-colors text-white text-center">Load
+                            payloads using a payload loader - External link</button>
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+    <!-- Popups -->
+    <div class="fixed inset-0 bg-black/50 z-50 flex backdrop-blur-sm items-center justify-center p-4 hidden"
+        id="about-popup-overlay">
+        <div id="about-popup" class="bg-gray-800 p-6 rounded-lg shadow-xl w-full max-w-md">
+            <h2 class="text-2xl font-bold">About GRAND HOUSE</h2>
+            <div class="space-y-2 text-white/80">
+                <p>Version: 2.0</p>
+                <p>A feature rich exploit host to jailbreak your PS4</p>
+                <p>Hosted on GitHub (grand2255.github.io)</p>
+            </div>
+            <div id="PS4FWOK" class="mt-4">
+                <h3 class="text-l font-bold mb-4">Supported PS4 firmware</h3>
+                <div id="listfw" class="grid-cols-4 text-sm text-white/70 mb-4">
+                    <p id="fw450-507">4.50-5.07</p>
+                    <p id="fw67">6.7x</p>
+                    <p id="fw7">7.xx</p>
+                    <p id="fw8">8.xx</p>
+                    <p id="fw9">9.xx</p>
+                    <p id="fw10">10.xx</p>
+                    <p id="fw11">11.xx</p>
+                    <p id="fw12">12.xx</p>
+                    <p id="fw13">13.xx</p>
+                    <p id="fw140x">14.0x</p>
+                </div>
+            </div>
+            <small id="payloaderFirmwareSemiSupported">
+                <i class="text-white/70">* Loading payloads through a Payload Loader server is supported.</i>
+            </small>
+            <h3 class="text-l font-bold mt-4 mb-2" id="creditsHeader">Credits</h3>
+            <div class="flex flex-wrap justify-around text-sm text-white/70 mb-2">
+                <p>abc</p>
+                <p>sleirsgoevy</p>
+                <p>TheFlow</p>
+                <p>Flatz</p>
+                <p>Al Azif</p>
+            </div>
+            <div class="flex flex-wrap justify-around text-sm text-white/70 mt-2">
+                <p>Nathan Fargo</p>
+                <p>ufm42</p>
+                <p>Egycnq</p>
+                <p>Fire30</p>
+            </div>
+            <div class="flex flex-wrap justify-around text-sm text-white/70 mt-2">
+                <p>Jordy</p>
+                <p>Sonic-Iso</p>
+                <p>Feyzee61</p>
+                <p>Raw Game</p>
+                <p>m0zz</p>
+            </div>
+            <div class="flex flex-wrap justify-around text-sm text-white/70 mt-2">
+                <p>ArabPixel</p>
+                <p>Dr.Yenyen</p>
+                <p>Teligin174</p>
+                <p>Payloads' devs</p>
+            </div>
+
+            <button onclick="aboutPopup()"
+                class="mt-6 w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold transition-colors"
+                id="close-about">Close</button>
+        </div>
+    </div>
+
+    <!-- Settings popup -->
+    <div class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden"
+        id="settings-popup-overlay">
+        <div id="settings-popup"
+            class="bg-gray-800 p-6 rounded-lg shadow-xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
+            <h2 class="text-2xl font-bold mb-4">GRAND HOUSE settings</h2>
+            <!-- Choose GoldHEN version -->
+            <div id="chooseGoldHEN" class="mb-4">
+                <h3 class="text-lg font-semibold mb-2" id="ghVer">GoldHEN Versions</h3>
+                <div class="radio-group space-y-2">
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="goldhen" value="GHv2.4b18.14" onchange="setGoldHENVer(this.value);">
+                        <p>GoldHEN v2.4b18.14 - </p>
+                        <pre id="latestVer"> Latest</pre>
+                    </label>
+                    <details>
+                        <summary>Other versions</summary>
+                        <label class="flex items-center text-white/80">
+                            <input type="radio" name="goldhen" value="GHv2.4b18.13"
+                                onchange="setGoldHENVer(this.value);">
+                            <p>GoldHEN v2.4b18.13</p>
+                        </label>
+                        <label class="flex items-center text-white/80">
+                            <input type="radio" name="goldhen" value="GHv2.4b18.12"
+                                onchange="setGoldHENVer(this.value);">
+                            <p>GoldHEN v2.4b18.12</p>
+                        </label>
+                        <label class="flex items-center text-white/80">
+                            <input type="radio" name="goldhen" value="GHv2.4b18.10"
+                                onchange="setGoldHENVer(this.value);">
+                            <p>GoldHEN v2.4b18.10</p>
+                        </label>
+                        <label class="flex items-center text-white/80">
+                            <input type="radio" name="goldhen" value="GHv2.4b18.9"
+                                onchange="setGoldHENVer(this.value);">
+                            <p>GoldHEN v2.4b18.9</p>
+                        </label>
+                        <label class="flex items-center text-white/80">
+                            <input type="radio" name="goldhen" value="GHv2.4b18.8"
+                                onchange="setGoldHENVer(this.value);">
+                            <p>GoldHEN v2.4b18.8</p>
+                        </label>
+                    </details>
+                </div>
+            </div>
+            <div id="chooseExploitChain" class="mb-4">
+                <h3 class="text-lg font-semibold mb-2" id="exploitChainTitle">Exploit Chain</h3>
+                <div class="radio-group space-y-2 flex flex-wrap">
+                    <label class="flex items-center text-white/80" id="modularLapseExp">
+                        <input type="radio" name="exploitChain" value="0" onchange="exploitChain(this.value);">
+                        <p id="modularLapse">PSFree Lapse Modular</p>
+                    </label>
+                    <label class="flex items-center text-white/80" id="bundleLapseExp">
+                        <input type="radio" name="exploitChain" value="1" onchange="exploitChain(this.value);">
+                        <p id="bundleLapse">PSFree Lapse Bundle</p>
+                    </label>
+                    <label class="flex items-center text-white/80" id="badHoistExp">
+                        <input type="radio" name="exploitChain" value="2" onchange="exploitChain(this.value);">
+                        <p id="badHoist">BadHoist</p>
+                    </label>
+                    <label class="flex items-center text-white/80" id="cssFontFaceNetCtrlExp">
+                        <input type="radio" name="exploitChain" value="3" onchange="exploitChain(this.value);">
+                        <p id="cssFontFaceNetCtrl">CSSFontFace Netctrl</p>
+                    </label>
+                    <label class="flex items-center text-white/80" id="cssFontFaceLapseExp">
+                        <input type="radio" name="exploitChain" value="4" onchange="exploitChain(this.value);">
+                        <p id="cssFontFaceLapse">CSSFontFace Lapse</p>
+                    </label>
+                    <label class="flex items-center text-white/80" id="slopKitLapseExp">
+                        <input type="radio" name="exploitChain" value="5" onchange="exploitChain(this.value);">
+                        <p id="slopKitLapse">Slopkit Lapse</p>
+                    </label>
+                    <label class="flex items-center text-white/80" id="slopKitNetCtrlExp">
+                        <input type="radio" name="exploitChain" value="6" onchange="exploitChain(this.value);">
+                        <p id="slopKitNetCtrl">Slopkit Netctrl</p>
+                    </label>
+                    <label class="flex items-center text-white/80" id="relapseExp">
+                        <input type="radio" name="exploitChain" value="7" onchange="exploitChain(this.value);">
+                        <p id="relapse">Slopkit Relapse</p>
+                    </label>
+                    <label class="flex items-center text-white/80" id="bpfDoubleFreeExp">
+                        <input type="radio" name="exploitChain" value="8" onchange="exploitChain(this.value);">
+                        <p id="bpfDoubleFree">Bpf Double Free</p>
+                    </label>
+                    <label class="flex items-center text-white/80" id="slopkitAfterglowExp">
+                        <input type="radio" name="exploitChain" value="9" onchange="exploitChain(this.value);">
+                        <p id="slopkitAfterglow">Slopkit Afterglow</p>
+                    </label>
+                    <label class="flex items-center text-white/80" id="wobkotLapseExp">
+                        <input type="radio" name="exploitChain" value="10" onchange="exploitChain(this.value);">
+                        <p id="wobkotLapse">Wobkot lapse</p>
+                    </label>
+                    <label class="flex items-center text-white/80" id="wobkotAfterglowExp">
+                        <input type="radio" name="exploitChain" value="11" onchange="exploitChain(this.value);">
+                        <p id="wobkotAfterglow">Wobkot Afterglow</p>
+                    </label>
+                </div>
+            </div>
+            <div id="advancedPayloads" class="mb-6">
+                <h3 class="text-lg font-semibold mb-2" id="optionsHeader">Options</h3>
+                <div class="radio-group flex flex-wrap mb-4">
+                    <label class="flex items-center text-white/80">
+                        <input type="checkbox" id="advancedPayloadsInput" onclick="setAdvancedPayloads(this.checked)">
+                        <p id="showAdvancedPayloads">Show Advanced Payloads</p>
+                    </label>
+                </div>
+                <div class="flex">
+                    <label id="autoJbOption" class="flex items-center text-white/80">
+                        <input type="checkbox" id="autoJb" onclick="setAutoJb(this.checked)">
+                        <p id="autoJbText">Auto Jailbreak</p>
+                    </label>
+                    
+                    <div id="autoJbTimer">
+                        <button class="bg-blue-600 hover:bg-blue-700 p-2 rounded font-semibold transition-colors"
+                            onclick="changeAutoJbTimer('+')" aria-label="Increase delay">+</button>
+                        <p id="autoJbTimerTextWrapper"><span id="autoJbTimerText">-</span><span>s</span></p>
+                        <button class="bg-blue-600 hover:bg-blue-700 p-2 rounded font-semibold transition-colors"
+                            onclick="changeAutoJbTimer('-')" aria-label="Decrease delay">-</button>
+                    </div>
+                </div>
+                <label id="autoJbContainer" class="flex items-center text-white/80">
+                    <input type="checkbox" id="autoJbRetry" onclick="setAutoJbRetry(this.checked)">
+                    <p id="autoJbRetryText">Auto-Retry Jailbreak</p>
+                </label>
+                <label id="reloadAfterJb" class="flex items-center text-white/80">
+                    <input type="checkbox" id="reloadAfterJbInput" onclick="setReloadAfterJb(this.checked)">
+                    <p id="reloadAfterJbText">Reload After a successful Jailbreak</p>
+                </label>
+                <label id="bareboneJBOption" class="flex items-center text-white/80">
+                    <input type="checkbox" id="bareboneJBInput" onclick="setBareboneJB(this.checked)">
+                    <p id="bareboneJB">Barebone Jailbreak Experience</p>
+                </label>
+            </div>
+            <button onclick="ipGuess()"
+                class="hidden bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold transition-colors"
+                id="scanPayLoader">
+                Scan for payload loader server
+            </button>
+            <button onclick="shutdownServer()"
+                class="hidden mt-2 bg-red-600 hover:bg-red-700 p-3 rounded font-semibold transition-colors"
+                id="shutdownServerBtn">
+                Shutdown Server
+            </button>
+            <button onclick="settingsPopup()"
+                class="mt-6 w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold transition-colors"
+                id="close-settings">Close</button>
+        </div>
+    </div>
+
+    <div class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden"
+        id="theme-popup-overlay">
+        <div id="theme-popup" class="bg-gray-800 p-6 rounded-lg shadow-xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
+            <h2 class="text-2xl font-bold mb-4">Customization Settings</h2>
+            <!-- Language chooser -->
+            <div id="chooselang" class="mb-6">
+                <h3 class="text-lg font-semibold mb-2">Language</h3>
+                <div class="radio-group space-y-2 flex flex-wrap">
+                    <!-- Language options -->
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="en" class="ml-2"
+                            onchange="saveLanguage(this.value);">
+                        <p>English</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="fa" class="ml-2"
+                            onchange="saveLanguage(this.value);">
+                        <p>فارسی</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="ar" class="ml-2"
+                            onchange="saveLanguage(this.value); ">
+                        <p>العربية</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="ru" class="ml-2"
+                            onchange="saveLanguage(this.value); ">
+                        <p>Русский</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="es" class="ml-2"
+                            onchange="saveLanguage(this.value);">
+                        <p>Espa&ntilde;ol</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="tr" class="ml-2"
+                            onchange="saveLanguage(this.value);">
+                        <p>T&uuml;rk&ccedil;e</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="de" class="ml-2"
+                            onchange="saveLanguage(this.value);">
+                        <p>Deutsch</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="zh-cn" class="ml-2"
+                            onchange="saveLanguage(this.value);">
+                        <p>简体中文</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="pt-br" class="ml-2"
+                            onchange="saveLanguage(this.value);">
+                        <p>Português (Brasil)</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="az" class="ml-2"
+                            onchange="saveLanguage(this.value);">
+                        <p>Azərbaycan</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="vi-vn" class="ml-2"
+                            onchange="saveLanguage(this.value);">
+                        <p>Tiếng Việt</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="idn" class="ml-2"
+                            onchange="saveLanguage(this.value);">
+                        <p>Bahasa Indonesia</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="ja" class="ml-2"
+                            onchange="saveLanguage(this.value);">
+                        <p>日本語</p>
+                    </label>
+                </div>
+            </div>
+            <div id="chooseTheme" class="mb-4 flex">
+                <h3 class="text-lg font-semibold mb-2" id="layout">Layout</h3>
+                <div class="radio-group space-y-2 flex flex-wrap flex-row" id="layouts">
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="theme" value="index" onchange="setLayout(this.value);">
+                        <p id="defaultTheme">Default</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="theme" value="compact" onchange="setLayout(this.value);">
+                        <p id="compactTheme">Compact</p>
+                    </label>
+                </div>
+                <!-- Color  -->
+                <h3 class="text-lg font-semibold mb-2" id="themeWord">Theme</h3>
+                <div class="radio-group space-y-2 flex flex-wrap" id="colors">
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="colorTheme" value="default" onchange="setTheme(this.value);">
+                        <p id="defaultColor">Default</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="colorTheme" value="vibrant" onchange="setTheme(this.value);">
+                        <p id="vibrantColor">Vibrant</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="colorTheme" value="catppuccino" onchange="setTheme(this.value);">
+                        <p id="catppuccinoColor">Catppuccino</p>
+                    </label>
+                </div>
+            </div>
+            <button onclick="themePopup()"
+                class="mt-6 w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold transition-colors"
+                id="close-theme">Close</button>
+        </div>
+    </div>
+
+    <div class="fixed inset-0 bg-black/50 z-50 flex backdrop-blur-sm items-center justify-center p-4 hidden"
+        id="choose-fanThreshold-overlay">
+        <div id="choose-fanThreshold" class="bg-gray-800 p-6 rounded-lg shadow-xl w-full max-w-md">
+            <h2 class="text-2xl font-bold mb-4">Fan Threshold</h2>
+            <div class="space-y-2 text-white/80">
+                <p>Sets the temperature threshold where the fan will kick into turbo.</p>
+            </div>
+            <div class="mt-6">
+                <h3 class="text-l font-bold mb-4">Select a temperature</h3>
+                <div class="flex justify-around gap-2 text-sm text-white/70 w-full">
+                    <button class="mt-6 hover:bg-blue-700 p-3 rounded font-semibold transition-colors" id="60"
+                        onclick="loadFanThreshold(this.id);">60°C</button>
+                    <button class="mt-6 hover:bg-blue-700 p-3 rounded font-semibold transition-colors" id="70"
+                        onclick="loadFanThreshold(this.id);">70°C</button>
+                    <button class="mt-6 hover:bg-blue-700 p-3 rounded font-semibold transition-colors" id="80"
+                        onclick="loadFanThreshold(this.id);">80°C</button>
+                    <button class="mt-6 hover:bg-blue-700 p-3 rounded font-semibold transition-colors" id="85"
+                        onclick="loadFanThreshold(this.id);">85°C</button>
+                </div>
+            </div>
+
+            <div id="defaultTempDiv" class="flex justify-center gap-2 flex-col">
+                <small class="text-center">&#8593;</small>
+                <small class="text-center" id="defaultTemp">Default</small>
+            </div>
+            <button onclick="chooseFanThreshold()"
+                class="mt-4 w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold transition-colors"
+                id="close-fanChoose">
+                Close</button>
+        </div>
+    </div>
+
+    <script>
+        // Global Error Tracker
+        function reportGlobalError(title, details) {
+            var errorConsole = document.getElementById('console');
+            if (!errorConsole) return;
+
+            if (errorConsole.textContent.trim() === '--') {
+                errorConsole.textContent = '';
+            }
+
+            var entry = document.createElement('span');
+            entry.style.color = '#f87171';
+            entry.style.whiteSpace = 'pre-wrap';
+            entry.textContent = title + '\n' + details + '\n\n';
+            errorConsole.appendChild(entry);
+
+            var consolePanel = document.getElementById('DebugConsole');
+            if (consolePanel) consolePanel.scrollTop = consolePanel.scrollHeight;
+        }
+
+        window.onerror = function (msg, url, lineno, colno, error) {
+            var stack = error && error.stack ? error.stack : 'No stack trace';
+            var details = 'URL: ' + url + '\nLine: ' + lineno + ', Col: ' + colno + '\n\n' + stack;
+            console.error('[onerror]', msg, url, lineno, colno, stack);
+            reportGlobalError('Error: ' + msg, details);
+            return true;
+        };
+
+        // Catch unhandled promise rejections
+        window.addEventListener('unhandledrejection', function (event) {
+            var reason = event.reason;
+            var msg = reason instanceof Error
+                ? reason.message + '\n\nStack:\n' + reason.stack
+                : String(reason);
+            console.error('[unhandledrejection]', reason);
+            reportGlobalError('Unhandled Promise Rejection:', msg);
+        });
+
+        var ua = navigator.userAgent;
+        var isPS4 = ua.indexOf("PlayStation 4") !== -1;
+        var is67x = ((ua.indexOf(" 6.70") !== -1) || (ua.indexOf(" 6.71") !== -1) || (ua.indexOf(" 6.72") !== -1));
+        window.entrypoint672_result = 0;
+        window.exploitsetup672_result = 0;
+
+        var jailbreakNow = sessionStorage.getItem("jailbreakNow") != null;
+        // Load 6.7x entrypoint if needed conditionally
+        // This MUST run before DOMContentLoaded for the exploit timing to work.
+        if (isPS4 && is67x && jailbreakNow) {
+            try {
+                var xhr = new XMLHttpRequest();
+                xhr.open('GET', './src/badhoist/672entrypoint.js', false);
+                xhr.send('');
+                if (xhr.status === 200) {
+                    eval.call(top.window, xhr.responseText);
+                }
+            } catch (e) {
+                // Non-breaking. the entrypoint check in badHoistJailbreak() will handle failure
+                console.error("Early entrypoint hook failed: " + e.message);
+            }
+        }
+    </script>
+    <script src="./includes/js/storage.js"></script>
+    <script src="./includes/js/testMode.js"></script>
+    <script src="./includes/js/firmware.js"></script>
+    <script src="./includes/js/utilities.js"></script>
+    <script src="./includes/js/HENs.js"></script>
+    <script src="./includes/js/checkFw.js"></script>
+    <!-- Choose jailbreak.js or jailbreak-legacy.js for older browsers, generated with Babel -->
+    <script id="main-logic-loader">
+        (function () {
+            var isModern = 'noModule' in document.createElement('script');
+            var scriptPath = isModern ? './includes/js/jailbreak.js' : './includes/js/jailbreak-legacy.js';
+            document.write('<script src="' + scriptPath + '"><\/script>');
+        })();
+    </script>
+    <script src="./includes/js/initial.js"></script>
+    <script src="./includes/js/cache.js"></script>
+    <script src="./includes/js/deliverPayload.js"></script>
+    <script src="./includes/js/payloadsList.js"></script>
+    <script src="./includes/js/design.js"></script>
+    <script src="./includes/js/language.js"></script>
+    <script src="./includes/js/autoJbRetry.js"></script>
+    <script src="./includes/js/events.js"></script>
+    <script src="./includes/js/payloadsHandler.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            if (window.abortLoading) return;
+            if (typeof loadSettings === 'function') {
+                loadSettings();
+            }
+        });
+    </script>
+</body>
+
+</html>
