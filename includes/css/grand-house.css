@@ -1,0 +1,161 @@
+/* Grand House unified black + cyan neon theme (all host screens) */
+:root {
+  color-scheme: dark;
+  --gh-bg: #000000;
+  --gh-panel: #05090d;
+  --gh-cyan: #35d9ff;
+  --gh-cyan-soft: rgba(53, 217, 255, .72);
+  --gh-white: #ffffff;
+}
+html, body, .mainContainer, main, section, #initial-screen, #exploit-main-screen,
+#exploitContainer, #exploit-status-panel, #payloadsSection, .cache-screen,
+#settings-popup, #about-popup, #theme-popup, .modal, .tab-content, .tabs,
+details, .payload, #choosejb-initial, #DebugConsole, pre {
+  background-color: var(--gh-bg) !important;
+  color: var(--gh-white) !important;
+}
+html, body { background: #000 !important; color: #fff !important; }
+body, body * { color: #fff !important; }
+/* Keep every panel and cache surface black, including legacy utility classes. */
+.bg-gray-900, .bg-gray-800, .bg-gray-700, .bg-black, .bg-black\/50,
+.bg-blue-600, .bg-blue-700, .bg-yellow-600, .bg-red-600,
+[class*="bg-"] { background-color: #000 !important; }
+button, input, textarea, select, option, .payload, .tab, .tab-content,
+#settings-popup, #about-popup, #theme-popup {
+  background-color: #03070a !important;
+  color: #fff !important;
+  border-color: rgba(53,217,255,.75) !important;
+}
+button, a, label, input, select { -webkit-tap-highlight-color: transparent; }
+button:not(#pslogo) { box-shadow: 0 0 7px rgba(53,217,255,.18); }
+a, a:visited { color: #fff !important; }
+input, textarea, select { caret-color: var(--gh-cyan); }
+input::placeholder, textarea::placeholder { color: rgba(255,255,255,.65) !important; }
+input[type=checkbox], input[type=radio] { accent-color: var(--gh-cyan); }
+/* Cyan neon glow that gently brightens and dims across all visible copy. */
+body :is(p,h1,h2,h3,h4,h5,h6,span,a,label,button,pre,code,li,small,strong,em,
+  .cache-title,.cache-subtitle,#fwElement,#console,#click-to-start-text,
+  .grand-house-addresses,.compatibilityMessage) {
+  color: #fff !important;
+  text-shadow: 0 0 3px rgba(53,217,255,.65), 0 0 8px rgba(53,217,255,.35);
+  animation: ghNeonText 2.8s ease-in-out infinite;
+}
+@keyframes ghNeonText {
+  0%,100% { text-shadow: 0 0 2px rgba(53,217,255,.35), 0 0 5px rgba(53,217,255,.2); }
+  50% { text-shadow: 0 0 5px rgba(53,217,255,.95), 0 0 12px rgba(53,217,255,.75), 0 0 20px rgba(53,217,255,.35); }
+}
+/* The controller artwork itself is the complete PlayStation-style action button. */
+#initial-screen #pslogo, #pslogo {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 !important;
+  margin: 0 auto !important;
+  width: min(82vw, 430px) !important;
+  height: auto !important;
+  min-height: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  cursor: pointer;
+}
+#ps-logo-container.grand-house-logo-container {
+  display: contents !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  width: auto !important;
+  height: auto !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+#ps-logo {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  max-height: 170px !important;
+  object-fit: contain !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  filter: drop-shadow(0 0 5px rgba(53,217,255,.55));
+  animation: ghLogoGlow 2.8s ease-in-out infinite !important;
+}
+#pslogo:focus, #pslogo:active { outline: none !important; background: transparent !important; box-shadow: none !important; }
+@keyframes ghLogoGlow {
+  0%,100% { opacity: .78; filter: drop-shadow(0 0 3px rgba(53,217,255,.35)); }
+  50% { opacity: 1; filter: drop-shadow(0 0 9px rgba(53,217,255,.95)) drop-shadow(0 0 18px rgba(53,217,255,.55)); }
+}
+.grand-house-addresses {
+  width: min(82vw,430px) !important;
+  display: flex !important;
+  justify-content: space-between !important;
+  gap: 16px !important;
+  margin: 10px auto 0 !important;
+  font-weight: 700 !important;
+  font-size: clamp(11px,2.5vw,15px) !important;
+  letter-spacing: .04em !important;
+  text-transform: lowercase !important;
+}
+.grand-house-addresses span { animation: ghNeonText 2.8s ease-in-out infinite !important; }
+.grand-house-addresses span:last-child { animation-delay: 1.4s !important; }
+/* Do not let compact layout hide the logo action. */
+#initial-screen #pslogo { visibility: visible !important; }
+/* Cyan accents for progress indicators, borders and focus states. */
+.progress-bar-wrap { background: #101820 !important; border: 1px solid rgba(53,217,255,.45) !important; }
+.progress-bar-fill { background: linear-gradient(90deg,#087eaa,#35d9ff) !important; box-shadow: 0 0 10px rgba(53,217,255,.7); }
+:focus-visible { outline: 1px solid var(--gh-cyan) !important; outline-offset: 2px; }
+
+/* Soft, slow falling hacker-code backdrop on every host screen. */
+#gh-matrix-rain { opacity: .22 !important; }
+body { position: relative; isolation: isolate; }
+body > #gh-matrix-rain { z-index: 0 !important; }
+
+
+/* PS4 browser: keep the toolbar reachable and Settings popup above all layers. */
+#initial-screen > header {
+  position: fixed !important;
+  top: 12px !important;
+  left: 12px !important;
+  right: 12px !important;
+  width: auto !important;
+  max-width: none !important;
+  z-index: 50000 !important;
+  pointer-events: auto !important;
+}
+#initial-screen > header > div,
+#initial-screen > header button,
+#initial-screen > header #updateCache {
+  position: relative !important;
+  z-index: 50001 !important;
+  pointer-events: auto !important;
+}
+#settings-popup-overlay {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 60000 !important;
+  pointer-events: auto !important;
+}
+#settings-popup-overlay.hidden {
+  display: none !important;
+}
+#settings-popup-overlay:not(.hidden) {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+#settings-popup {
+  position: relative !important;
+  z-index: 60001 !important;
+  max-height: 88vh !important;
+  overflow-y: auto !important;
+  pointer-events: auto !important;
+}
